@@ -1,3 +1,5 @@
+import { foldSearch as fold } from './text';
+
 export type SessionType = 'lecture' | 'lab' | 'ps';
 export interface RawCourse {
   code: string; name: string; credits?: number | null; ects?: number | null;
@@ -100,7 +102,6 @@ export function totalCredits(selected: Course[]) {
     return { local: sum.local + (c.credits ?? 0), ects: sum.ects + (c.ects ?? 0) };
   }, { local: 0, ects: 0 });
 }
-const fold = (s: string) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 /** True when the term begins a word, so "mis" no longer matches "bioche(mis)try". */
 const startsWord = (text: string, term: string) => {
   for (let i = text.indexOf(term); i >= 0; i = text.indexOf(term, i + 1)) {

@@ -1,16 +1,10 @@
+import { foldSearch } from './lib/text';
 import { useState, useEffect } from 'react';
+import { useGradeDepartment, useGrades, useOldGrades, useRepeatMode, useCourseEdits, useElectives, saveHint, saveError } from './lib/gradeStorage';
+import type { Course } from './lib/gradeStorage';
 import SiteNav from './components/SiteNav';
 import './GPACalculator.css';
 
-
-interface Course {
-  id: string;
-  code: string;
-  name: string;
-  credits: number;
-  type: 'fixed' | 'customInput' | 'select';
-  options?: string[];
-}
 
 interface Department {
   id: string;
@@ -30,21 +24,21 @@ interface AppData {
 const gradePoints: Record<string, number> = {
   AA: 4.0, BA: 3.5, BB: 3.0, CB: 2.5, CC: 2.0, DC: 1.5, DD: 1.0, FF: 0.0,
 };
-const gradeOptions = ['-', 'AA', 'BA', 'BB', 'CB', 'CC', 'DC', 'DD', 'FF'];
+const gradeOptions = ['', 'AA', 'BA', 'BB', 'CB', 'CC', 'DC', 'DD', 'FF'];
 
 export default function GPACalculator() {
   const [loadError, setLoadError] = useState(false);
-  const [courseEdits, setCourseEdits] = useState<Record<string, Partial<Course>>>({});
   const [appData, setAppData] = useState<AppData | null>(null);
-  const [selectedDeptId, setSelectedDeptId] = useState<string | null>(null);
+  const { selectedDeptId, setSelectedDeptId, storageError } = useGradeDepartment();
+  const [courseEdits, setCourseEdits] = useCourseEdits(selectedDeptId);
   const [searchTerm, setSearchTerm] = useState("");
 
   const [openFaculties, setOpenFaculties] = useState<Record<string, boolean>>({});
 
-  const [grades, setGrades] = useState<Record<string, string>>({});
-  const [oldGrades, setOldGrades] = useState<Record<string, string>>({});
-  const [repeatMode, setRepeatMode] = useState<Record<string, boolean>>({});
-  const [newElectiveCourses, setNewElectiveCourses] = useState<Record<number, Course[]>>({});
+  const [grades, setGrades] = useGrades(selectedDeptId);
+  const [oldGrades, setOldGrades] = useOldGrades(selectedDeptId);
+  const [repeatMode, setRepeatMode] = useRepeatMode(selectedDeptId);
+  const [newElectiveCourses, setNewElectiveCourses] = useElectives(selectedDeptId);
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}data.json`)
@@ -56,14 +50,14 @@ export default function GPACalculator() {
   const handleGradeChange = (id: string, val: string) => setGrades(prev => ({ ...prev, [id]: val }));
   const handleOldGradeChange = (id: string, val: string) => setOldGrades(prev => ({ ...prev, [id]: val }));
   const toggleRepeat = (id: string) => {
-    setRepeatMode(prev => {
-      const next = { ...prev, [id]: !prev[id] };
-      if (!next[id]) {
-        // Clear old grade when turning off repeat
-        setOldGrades(og => { const n = { ...og }; delete n[id]; return n; });
-      }
-      return next;
-    });
+    if (repeatMode[id]) {
+      setOldGrades(previous => {
+        const next = { ...previous };
+        delete next[id];
+        return next;
+      });
+    }
+    setRepeatMode(previous => ({ ...previous, [id]: !previous[id] }));
   };
   const handleNameChange = (id: string, name: string) => {
     setCourseEdits(prev => ({ ...prev, [id]: { ...prev[id], name } }));
@@ -72,10 +66,9 @@ export default function GPACalculator() {
     setCourseEdits(prev => ({ ...prev, [id]: { ...prev[id], code } }));
   };
   const selectDept = (id: string) => {
-    setSelectedDeptId(id); setGrades({}); setOldGrades({}); setRepeatMode({});
+    setSelectedDeptId(id);
     // On a phone the faculty list sits above the curriculum; bring the chosen programme into view.
     if (window.matchMedia('(max-width: 900px)').matches) window.setTimeout(() => document.querySelector('.content-area')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-    setNewElectiveCourses({}); setCourseEdits({});
   };
 
   const addNewElectiveCourse = (semesterIndex: number) => {
@@ -94,6 +87,22 @@ export default function GPACalculator() {
 
   const toggleFaculty = (facultyName: string) => {
     setOpenFaculties(prev => ({ ...prev, [facultyName]: !prev[facultyName] }));
+  };
+
+  const removeElective = (semester: number, id: string) => {
+    setNewElectiveCourses(previous => ({
+      ...previous, [semester]: previous[semester].filter(course => course.id !== id),
+    }));
+    setCourseEdits(previous => {
+      const next = { ...previous };
+      delete next[id];
+      return next;
+    });
+    setGrades(previous => {
+      const next = { ...previous };
+      delete next[id];
+      return next;
+    });
   };
 
   const calculateSPA = (courses: Course[], semesterIndex: number) => {
@@ -207,7 +216,7 @@ export default function GPACalculator() {
             {searchTerm ? (
               <ul className="dept-list">
                 {appData?.fakulteler.flatMap(f => f.bolumler)
-                  .filter(d => d.name.toLowerCase().includes(searchTerm.toLowerCase()))
+                  .filter(d => foldSearch(d.name).includes(foldSearch(searchTerm.trim())))
                   .map(dept => (
                     <li key={dept.id}>
                       <button
@@ -252,6 +261,7 @@ export default function GPACalculator() {
         </aside>
 
         <main className="content-area">
+          <p className="grade-save-note" role="status">{storageError ? saveError : saveHint}</p>
           {!selectedDeptId ? (
             <div className="gpa-empty">
               <span aria-hidden="true">🧮</span>
@@ -277,8 +287,8 @@ export default function GPACalculator() {
                         <div className="table-row header-row">
                           <div className="col-code"></div>
                           <div className="col-name"></div>
-                          <div className="col-credits">CRDTS</div>
-                          <div className="col-grade">GRADE</div>
+                          <div className="col-credits">Kredi</div>
+                          <div className="col-grade">Not</div>
                         </div>
                         <div className="course-list">
                           {semesterCourses.map(course => (
@@ -303,15 +313,17 @@ export default function GPACalculator() {
                                     <button
                                       className={`repeat-btn${repeatMode[course.id] ? ' repeat-active' : ''}`}
                                       onClick={() => toggleRepeat(course.id)}
+                                      aria-label={`${course.code} tekrar dersi`}
+                                      aria-pressed={!!repeatMode[course.id]}
                                       title="Tekrar Al"
                                     >🔁</button>
                                     <select
                                       className="grade-dropdown"
-                                      value={grades[course.id] || ''}
+                                      aria-label={`${course.code || course.name || 'Ek ders'} notu`} value={grades[course.id] || ''}
                                       onChange={(e) => handleGradeChange(course.id, e.target.value)}
                                       style={{ color: grades[course.id] && grades[course.id] !== '-' ? '#00aeef' : '#999' }}
                                     >
-                                      {gradeOptions.map(o => <option key={o} value={o}>{o}</option>)}
+                                      {gradeOptions.map(o => <option key={o} value={o}>{o || '–'}</option>)}
                                     </select>
                                   </div>
                                 </div>
@@ -321,11 +333,11 @@ export default function GPACalculator() {
                                   <span className="repeat-label">Eski Not (yeni not seçilene kadar genel ortalamada):</span>
                                   <select
                                     className="grade-dropdown old-grade-dropdown"
-                                    value={oldGrades[course.id] || ''}
+                                    aria-label={`${course.code} eski notu`} value={oldGrades[course.id] || ''}
                                     onChange={(e) => handleOldGradeChange(course.id, e.target.value)}
                                     style={{ color: oldGrades[course.id] && oldGrades[course.id] !== '-' ? '#ff7043' : '#999' }}
                                   >
-                                    {gradeOptions.map(o => <option key={o} value={o}>{o}</option>)}
+                                    {gradeOptions.map(o => <option key={o} value={o}>{o || '–'}</option>)}
                                   </select>
                                   <span className="repeat-label">→ Yeni Not: <strong style={{ color: '#00aeef' }}>{grades[course.id] || '-'}</strong></span>
                                 </div>
@@ -337,6 +349,8 @@ export default function GPACalculator() {
                               <div className="col-code">
                                 <input
                                   className="clean-input"
+                                  aria-label="Ek ders kodu"
+                                  value={course.code}
                                   placeholder="Kod"
                                   onChange={(e) => {
                                     const newValue = e.target.value;
@@ -350,6 +364,7 @@ export default function GPACalculator() {
                               <div className="col-name">
                                 <input
                                   className="clean-input"
+                                  aria-label="Ek ders adı"
                                   placeholder="Ders Adı"
                                   value={courseEdits[course.id]?.name ?? ''}
                                   onChange={(e) => handleNameChange(course.id, e.target.value)}
@@ -359,6 +374,8 @@ export default function GPACalculator() {
                                 <input
                                   type="number"
                                   className="clean-input credits-input"
+                                  aria-label="Ek ders kredisi"
+                                  value={course.credits || ''}
                                   placeholder="0"
                                   min="0"
                                   max="10"
@@ -372,9 +389,15 @@ export default function GPACalculator() {
                                 />
                               </div>
                               <div className="col-grade">
-                                <select className="grade-dropdown" value={grades[course.id] || ''} onChange={(e) => handleGradeChange(course.id, e.target.value)} style={{ color: grades[course.id] ? '#00aeef' : '#999' }}>
-                                  {gradeOptions.map(o => <option key={o} value={o}>{o}</option>)}
-                                </select>
+                                <div className="grade-with-repeat">
+                                  <button className="repeat-btn" aria-label={`${course.code || 'Ek ders'} satırını kaldır`}
+                                    onClick={() => removeElective(index, course.id)} title="Ek dersi kaldır">×</button>
+                                  <select className="grade-dropdown" aria-label={`${course.code || course.name || 'Ek ders'} notu`}
+                                    value={grades[course.id] || ''} onChange={(e) => handleGradeChange(course.id, e.target.value)}
+                                    style={{ color: grades[course.id] ? '#00aeef' : '#999' }}>
+                                    {gradeOptions.map(o => <option key={o} value={o}>{o || '–'}</option>)}
+                                  </select>
+                                </div>
                               </div>
                             </div>
                           ))}

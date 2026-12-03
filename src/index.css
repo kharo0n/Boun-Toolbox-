@@ -112,6 +112,8 @@ a { color: var(--bt-blue-600); }
 
 .page-loading { display: grid; place-items: center; min-height: 60vh; color: var(--bt-muted); }
 
+.grade-save-note { margin: 0 0 12px; font-size: 0.85rem; color: var(--bt-text-2); }
+
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {

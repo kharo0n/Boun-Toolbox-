@@ -1,26 +1,13 @@
+import { foldSearch } from './lib/text';
 import { useState, useEffect } from 'react';
+import { useGradeDepartment, useGrades, useCoursePool, useAssignments, saveHint, saveError } from './lib/gradeStorage';
+import type { Course } from './lib/gradeStorage';
 import SiteNav from './components/SiteNav';
 import './CurriculumGPA.css';
-
-interface Course {
-    id: string;
-    code: string;
-    name: string;
-    credits: number;
-    type: 'fixed' | 'customInput' | 'select';
-    options?: string[];
-}
 
 interface Department { id: string; name: string; }
 interface Faculty { ad: string; bolumler: Department[]; }
 interface AppData { fakulteler: Faculty[]; dersProgramlari: Record<string, Course[][]>; }
-
-interface PoolCourse {
-    id: string;
-    code: string;
-    grade: string;
-    credits: number;
-}
 
 const gradePoints: Record<string, number> = {
     AA: 4.0, BA: 3.5, BB: 3.0, CB: 2.5, CC: 2.0, DC: 1.5, DD: 1.0, FF: 0.0,
@@ -44,12 +31,12 @@ const GRADE_COLORS: Record<string, { bg: string; text: string }> = {
 export default function CurriculumGPA() {
     const [loadError, setLoadError] = useState(false);
     const [appData, setAppData] = useState<AppData | null>(null);
-    const [selectedDeptId, setSelectedDeptId] = useState<string | null>(null);
+    const { selectedDeptId, setSelectedDeptId, storageError } = useGradeDepartment();
     const [openFaculties, setOpenFaculties] = useState<Record<string, boolean>>({});
     const [searchTerm, setSearchTerm] = useState('');
-    const [grades, setGrades] = useState<Record<string, string>>({}); // fixed course grades
-    const [coursePool, setCoursePool] = useState<PoolCourse[]>([]);
-    const [slotAssignments, setSlotAssignments] = useState<Record<string, string>>({}); // slotCourseId -> poolCourse.id
+    const [grades, setGrades] = useGrades(selectedDeptId); // fixed course grades
+    const [coursePool, setCoursePool] = useCoursePool();
+    const [slotAssignments, setSlotAssignments] = useAssignments(selectedDeptId); // slotCourseId -> poolCourse.id
     const [newCode, setNewCode] = useState('');
     const [newGrade, setNewGrade] = useState('AA');
     const [newCredits, setNewCredits] = useState(3);
@@ -67,8 +54,6 @@ export default function CurriculumGPA() {
         setSelectedDeptId(id);
         // On a phone the faculty list sits above the curriculum; bring the chosen programme into view.
         if (window.matchMedia('(max-width: 900px)').matches) window.setTimeout(() => document.querySelector('.curric-grid-area')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-        setGrades({});
-        setSlotAssignments({});
     };
 
     /* ── GPA CALCULATION ── */
@@ -118,13 +103,22 @@ export default function CurriculumGPA() {
     };
 
     /* ── DRAG & DROP ── */
+    const assignSlot = (slotId: string, poolId: string) => {
+        setSlotAssignments(previous => {
+            const next = { ...previous };
+            delete next[slotId];
+            for (const slot of Object.keys(next)) {
+                if (next[slot] === poolId) delete next[slot];
+            }
+            if (poolId) next[slotId] = poolId;
+            return next;
+        });
+    };
+
     const handleSlotDrop = (slotId: string, e: React.DragEvent) => {
         e.preventDefault();
         if (!draggedId) return;
-        setSlotAssignments(prev => ({
-            ...Object.fromEntries(Object.entries(prev).filter(([, id]) => id !== draggedId)),
-            [slotId]: draggedId,
-        }));
+        assignSlot(slotId, draggedId);
         setDraggedId(null);
         setDragging(false);
     };
@@ -153,6 +147,8 @@ export default function CurriculumGPA() {
 
     const currentProgram = selectedDeptId && appData ? appData.dersProgramlari[selectedDeptId] : null;
     const gpa = calculateGPA();
+    const assignedIds = new Set(Object.values(slotAssignments));
+    const availablePool = coursePool.filter(course => !assignedIds.has(course.id));
 
     return (
         <div className="curric-container">
@@ -176,7 +172,8 @@ export default function CurriculumGPA() {
                     <h3>Fakülteler</h3>
                     <input
                         className="curric-search"
-                        placeholder="Bölüm Ara..."
+                        aria-label="Bölüm ara"
+                        placeholder="Bölüm ara…"
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
                     />
@@ -184,7 +181,7 @@ export default function CurriculumGPA() {
                         {searchTerm ? (
                             <ul className="curric-dept-list">
                                 {appData?.fakulteler.flatMap(f => f.bolumler)
-                                    .filter(d => d.name.toLowerCase().includes(searchTerm.toLowerCase()))
+                                    .filter(d => foldSearch(d.name).includes(foldSearch(searchTerm.trim())))
                                     .map(dept => (
                                         <li key={dept.id}>
                                             <button
@@ -223,6 +220,7 @@ export default function CurriculumGPA() {
 
                 {/* MAIN GRID */}
                 <main className="curric-grid-area">
+                    <p className="grade-save-note" role="status">{storageError ? saveError : saveHint}</p>
                     {!selectedDeptId ? (
                         <div className="curric-placeholder">
                             <span>📋</span>
@@ -233,7 +231,7 @@ export default function CurriculumGPA() {
                     ) : (
                         currentProgram.map((semCourses, semIdx) => (
                             <div key={semIdx} className="curric-semester">
-                                <div className="curric-sem-header">Semester {semIdx + 1}</div>
+                                <div className="curric-sem-header">{semIdx + 1}. Dönem</div>
                                 <div className="curric-sem-grid">
                                     {groupRows(semCourses).map((row, rIdx) => (
                                         <div key={rIdx} className="curric-row">
@@ -272,7 +270,18 @@ export default function CurriculumGPA() {
                                                             >
                                                                 {assignedPc
                                                                     ? `${assignedPc.code} [${assignedPc.grade}-${assignedPc.credits}]`
-                                                                    : ''}
+                                                                    : 'Ders seç'}
+                                                                {!assignedPc && <select
+                                                                    className="curric-grade-overlay"
+                                                                    aria-label={`${course.code} için havuzdan ders seç`}
+                                                                    value=""
+                                                                    onChange={e => assignSlot(course.id, e.target.value)}
+                                                                >
+                                                                    <option value="">{coursePool.length ? 'Atama yok' : 'Önce havuza ders ekle'}</option>
+                                                                    {availablePool.map(pc =>
+                                                                        <option key={pc.id} value={pc.id}>{pc.code} · {pc.grade} · {pc.credits} kredi</option>
+                                                                    )}
+                                                                </select>}
                                                                 {assignedPc && <button
                                                                     type="button"
                                                                     aria-label={`${assignedPc.code} atamasını kaldır`}
@@ -289,10 +298,11 @@ export default function CurriculumGPA() {
                                                                 style={colorStyle}
                                                             >
                                                                 <span className="curric-box-text">
-                                                                    {grade ? `${course.code} [${grade}-${course.credits}]` : 'N/A'}
+                                                                    {grade ? `${course.code} [${grade}-${course.credits}]` : 'Not seç'}
                                                                 </span>
                                                                 <select
                                                                     className="curric-grade-overlay"
+                                                                    aria-label={`${course.code} notu`}
                                                                     value={grade || ''}
                                                                     onChange={e => setGrades(prev => ({ ...prev, [course.id]: e.target.value }))}
                                                                 >
@@ -319,6 +329,7 @@ export default function CurriculumGPA() {
                     {/* Add Course Form */}
                     <div className="pool-form">
                         <input
+                            aria-label="Havuz ders kodu"
                             className="pool-code-input"
                             placeholder="Ders Kodu"
                             value={newCode}
@@ -326,20 +337,21 @@ export default function CurriculumGPA() {
                             onKeyDown={e => e.key === 'Enter' && addToPool()}
                         />
                         <div className="pool-form-row">
-                            <select value={newGrade} onChange={e => setNewGrade(e.target.value)} className="pool-grade-select">
+                            <select aria-label="Havuz ders notu" value={newGrade} onChange={e => setNewGrade(e.target.value)} className="pool-grade-select">
                                 {gradeOptions.map(g => <option key={g} value={g}>{g}</option>)}
                             </select>
                             <input
                                 type="number" min="0" max="10"
+                                aria-label="Havuz ders kredisi"
                                 value={newCredits}
                                 onChange={e => setNewCredits(Math.min(10, Math.max(0, Number(e.target.value) || 0)))}
                                 className="pool-credits-input"
                             />
-                            <button onClick={addToPool} className="pool-add-btn">+</button>
+                            <button aria-label="Havuza ekle" onClick={addToPool} className="pool-add-btn">+</button>
                         </div>
                     </div>
 
-                    <div className="pool-hint">← Elective slotlarına sürükle bırak</div>
+                    <div className="pool-hint">Dersi havuza ekle. Seçmeli ders kutusundan seçebilir veya kutuya sürükleyebilirsin.</div>
 
                     {/* Pool List */}
                     <div className="pool-list">
@@ -347,7 +359,7 @@ export default function CurriculumGPA() {
                             <div className="pool-empty">Henüz ders eklemediniz</div>
                         )}
                         {coursePool.map(pc => {
-                            const isAssigned = Object.values(slotAssignments).includes(pc.id);
+                            const isAssigned = assignedIds.has(pc.id);
                             const cs = GRADE_COLORS[pc.grade] || { bg: '#9e9e9e', text: '#fff' };
                             return (
                                 <div
@@ -359,7 +371,7 @@ export default function CurriculumGPA() {
                                     style={{ backgroundColor: cs.bg, color: cs.text, opacity: isAssigned ? 0.55 : 1 }}
                                 >
                                     <span className="pool-item-text">{pc.code} [{pc.grade}-{pc.credits}]</span>
-                                    <button className="pool-remove-btn" onClick={() => removeFromPool(pc.id)}>×</button>
+                                    <button aria-label={`${pc.code} dersini havuzdan kaldır`} className="pool-remove-btn" onClick={() => removeFromPool(pc.id)}>×</button>
                                 </div>
                             );
                         })}

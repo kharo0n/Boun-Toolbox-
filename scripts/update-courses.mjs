@@ -130,6 +130,18 @@ export function assembleCourses(records) {
   return Object.fromEntries(Object.entries(courses).sort(([a], [b]) => a.localeCompare(b)));
 }
 
+export function findHssUrl(html, semester) {
+  const $ = load(html);
+  const [years, term] = semester.split('-');
+  const season = { 1: 'fall', 2: 'spring', 3: 'summer' }[term];
+  const marker = years.replace('/', '_') + '_' + season;
+  for (const link of $('a[href]').toArray()) {
+    const url = new URL($(link).attr('href'), ORIGIN);
+    if (/HSS/i.test($(link).text()) && url.pathname.toLowerCase().includes(marker)) return url.href;
+  }
+  return `${ORIGIN}/buis/Login.aspx`;
+}
+
 async function fetchHtml(url, options = {}) {
   let lastError;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -176,15 +188,14 @@ export async function updateCourses({ semester, outputDir = new URL('../src/data
       throw new Error('Catalogue shrank by over 20%; existing data preserved');
     }
   } catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const login = load(await fetchHtml(`${ORIGIN}/buis/Login.aspx`));
-  const hssLink = login('a[href]').toArray().find(el => /HSS.*COURSE LIST/i.test(login(el).text()));
+  const login = await fetchHtml(`${ORIGIN}/buis/Login.aspx`);
   const metadata = {
     semester, fetchedAt: new Date().toISOString(), sourceUrl: SCHEDULE_URL,
     recordCount: Object.keys(courses).length,
     sectionCount: new Set(records.filter(r => r.sessionType === 'lecture').map(r => r.code)).size,
     departmentCount: departments.length,
     scheduleWarningCount: Object.values(courses).filter(r => r.scheduleWarning).length,
-    hssUrl: semester === offered[0] && hssLink ? new URL(login(hssLink).attr('href'), ORIGIN).href : `${ORIGIN}/buis/Login.aspx`,
+    hssUrl: findHssUrl(login, semester),
     departments: coverage,
   };
   // Finish and validate every department before replacing either checked-in file.

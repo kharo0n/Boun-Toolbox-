@@ -1,11 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseDays, parseHours, parseDepartments, parseDepartment, assembleCourses } from '../scripts/update-courses.mjs';
+import { parseDays, parseHours, parseDepartments, parseDepartment, assembleCourses, findHssUrl } from '../scripts/update-courses.mjs';
 const headers = ['Code.Sec', 'Desc.', 'Name', 'Cr.', 'Ects', 'Quota', 'Instr.', 'Days', 'Hours', 'Rooms'];
 const row = (cells: string[], aux = false) => `<tr class="schtd${aux ? ' labps' : ''}">${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
 const html = (rows: string) => `<p>Semester: 2026/2027-1</p><table><tr class="schtitle">${headers.map(h => `<td>${h}</td>`).join('')}</tr>${rows}</table>`;
 const main = ['CMPE101.01', '', 'COMPUTING', '3', '5', '', 'ÖZGÜR', 'ThThSt', '9AB', 'A | B | C'];
+
+test('chooses the HSS announcement for the requested semester even after the default term changes', () => {
+  const html = '<a href="/HSS_Courses-2025_2026_Full_List.pdf">HSS COURSE FULL LIST</a>' +
+    '<a href="/HSS_Courses-2026_2027_Fall_List.pdf">HSS 2026 FALL COURSE LIST</a>';
+  assert.match(findHssUrl(html, '2026/2027-1'), /2026_2027_Fall_List\.pdf$/);
+  assert.doesNotMatch(findHssUrl(html, '2026/2027-2'), /\.pdf$/);
+});
 
 test('BUIS day and hour notation including 10..14', () => {
   assert.deepEqual(parseDays('MThStSu'), ['M', 'Th', 'St', 'Su']);

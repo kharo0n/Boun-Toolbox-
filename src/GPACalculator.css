@@ -531,6 +531,11 @@
 .gpa-empty span { font-size: 2.4rem; }
 .gpa-empty h2 { margin: 8px 0 6px; font-size: 1.3rem; color: var(--bt-text); }
 .gpa-empty p { margin: 0 auto; max-width: 460px; }
+.content-area { min-width: 0; }
+.catalog-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 395px), 1fr)); }
+.col-name { min-width: 0; overflow-wrap: anywhere; }
+.repeat-row { flex-wrap: wrap; }
+.repeat-label { white-space: normal; }
 @media (max-width: 900px) {
   .top-header { position: static; }
   .header-content { align-items: stretch; }
@@ -539,4 +544,11 @@
   .search-box { flex: 1; width: auto; min-width: 0; }
   .sidebar { position: static; }
   .main-layout { margin-top: 12px; padding: 0 12px; }
+  .content-area { width: 100%; }
+}
+@media (max-width: 520px) {
+  .semester-block { padding: 12px; }
+  .col-code { width: 21%; overflow-wrap: anywhere; }
+  .col-credits { width: 38px; }
+  .credits-input, .clean-select { max-width: 100%; }
 }

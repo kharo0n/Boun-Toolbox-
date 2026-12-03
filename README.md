@@ -50,6 +50,12 @@ Veri değişikliğinin yayına yansıması için yeniden derleme ve dağıtım g
 
 GPA ve müfredat verisi (`public/data.json`) dönemlik açılan derslerden farklıdır; bu çalışmada resmî müfredat doğrulaması yapılmamıştır.
 
+## Notların saklanması
+
+GPA ve Curriculum GPA son seçilen bölümü açar. Her bölümün notları aynı tarayıcı profilinde saklanır. Zorunlu dersin notunu bir ekranda değiştirince diğerinde de görünür. GPA ekranı tekrar notlarını, seçmeli alanlardaki düzenlemeleri ve ek dersleri korur. Curriculum GPA ders havuzunu ve her bölümdeki seçmeli atamalarını hatırlar. Havuzdan bir dersi kutuya sürükleyebilir veya boş kutudan seçebilirsin.
+
+Notlar cihazda tutulur. Site verilerini temizlemek kayıtları siler. Tarayıcı yerel kayda izin vermezse uygulama uyarı gösterir ve açık sekmede çalışmaya devam eder.
+
 ## Referans proje incelemesi
 
 12 Eylül 2026 kontrolü:
