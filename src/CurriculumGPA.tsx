@@ -1,13 +1,13 @@
 import { foldSearch } from './lib/text';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useGradeDepartment, useGrades, useCoursePool, useAssignments, saveHint, saveError } from './lib/gradeStorage';
 import type { Course } from './lib/gradeStorage';
+import { departmentName } from './lib/curriculum';
+import { useAppData, useCurriculum } from './lib/useCurriculum';
 import SiteNav from './components/SiteNav';
+import CurriculumVersionBar from './components/CurriculumVersionBar';
+import TranscriptImport from './components/TranscriptImport';
 import './CurriculumGPA.css';
-
-interface Department { id: string; name: string; }
-interface Faculty { ad: string; bolumler: Department[]; }
-interface AppData { fakulteler: Faculty[]; dersProgramlari: Record<string, Course[][]>; }
 
 const gradePoints: Record<string, number> = {
     AA: 4.0, BA: 3.5, BB: 3.0, CB: 2.5, CC: 2.0, DC: 1.5, DD: 1.0, FF: 0.0,
@@ -29,8 +29,7 @@ const GRADE_COLORS: Record<string, { bg: string; text: string }> = {
 
 
 export default function CurriculumGPA() {
-    const [loadError, setLoadError] = useState(false);
-    const [appData, setAppData] = useState<AppData | null>(null);
+    const { appData, loadError } = useAppData();
     const { selectedDeptId, setSelectedDeptId, storageError } = useGradeDepartment();
     const [openFaculties, setOpenFaculties] = useState<Record<string, boolean>>({});
     const [searchTerm, setSearchTerm] = useState('');
@@ -43,9 +42,7 @@ export default function CurriculumGPA() {
     const [draggedId, setDraggedId] = useState<string | null>(null);
     const [dragging, setDragging] = useState(false);
 
-    useEffect(() => {
-        fetch(`${import.meta.env.BASE_URL}data.json`).then(r => { if (!r.ok) throw new Error('Catalogue request failed'); return r.json(); }).then(setAppData).catch(() => setLoadError(true));
-    }, []);
+    const curriculum = useCurriculum(appData, selectedDeptId);
 
     const toggleFaculty = (name: string) =>
         setOpenFaculties(prev => ({ ...prev, [name]: !prev[name] }));
@@ -59,8 +56,7 @@ export default function CurriculumGPA() {
     /* ── GPA CALCULATION ── */
     const calculateGPA = () => {
         if (!appData || !selectedDeptId) return '0.00';
-        const allSemesters = appData.dersProgramlari[selectedDeptId];
-        if (!allSemesters) return '0.00';
+        const allSemesters = curriculum.semesters;
         let totalPoints = 0, totalCredits = 0;
 
         allSemesters.forEach(semester => {
@@ -130,14 +126,7 @@ export default function CurriculumGPA() {
     const handleDragEnd = () => { setDraggedId(null); setDragging(false); };
 
     /* ── UTILS ── */
-    const getDeptName = () => {
-        if (!appData || !selectedDeptId) return '';
-        for (const f of appData.fakulteler) {
-            const d = f.bolumler.find(d => d.id === selectedDeptId);
-            if (d) return d.name;
-        }
-        return '';
-    };
+    const getDeptName = () => departmentName(appData, selectedDeptId);
 
     const groupRows = (courses: Course[]): Course[][] => {
         const rows: Course[][] = [];
@@ -145,7 +134,7 @@ export default function CurriculumGPA() {
         return rows;
     };
 
-    const currentProgram = selectedDeptId && appData ? appData.dersProgramlari[selectedDeptId] : null;
+    const currentProgram = selectedDeptId && appData ? curriculum.semesters : null;
     const gpa = calculateGPA();
     const assignedIds = new Set(Object.values(slotAssignments));
     const availablePool = coursePool.filter(course => !assignedIds.has(course.id));
@@ -221,6 +210,8 @@ export default function CurriculumGPA() {
                 {/* MAIN GRID */}
                 <main className="curric-grid-area">
                     <p className="grade-save-note" role="status">{storageError ? saveError : saveHint}</p>
+                    {selectedDeptId && <CurriculumVersionBar {...curriculum} />}
+                    {selectedDeptId && <TranscriptImport data={appData} dept={selectedDeptId} onSelectDept={selectDept} />}
                     {!selectedDeptId ? (
                         <div className="curric-placeholder">
                             <span>📋</span>
@@ -248,13 +239,14 @@ export default function CurriculumGPA() {
 
                                                 return (
                                                     <div key={course.id} className="curric-pair">
-                                                        <div className="curric-label">
+                                                        <div className="curric-label" title={[course.oldCodes?.length ? `eski kod: ${course.oldCodes.join(', ')}` : '', course.equivalents?.length ? `eşdeğer: ${course.equivalents.join(', ')}` : ''].filter(Boolean).join(' · ') || undefined}>
                                                             {isElective
                                                                 ? (course.type === 'select' && course.options
                                                                     ? course.options[0]?.split(' ')[0] || 'ELEC.'
                                                                     : course.code || 'ELEC.')
                                                                 : course.code
                                                             }
+                                                            {course.oldCodes?.length ? <span className="course-code-note">eski: {course.oldCodes.join(', ')}</span> : null}
                                                         </div>
 
                                                         {isElective ? (

@@ -50,6 +50,29 @@ Veri değişikliğinin yayına yansıması için yeniden derleme ve dağıtım g
 
 GPA ve müfredat verisi (`public/data.json`) dönemlik açılan derslerden farklıdır; bu çalışmada resmî müfredat doğrulaması yapılmamıştır.
 
+## Müfredat sürümleri (giriş yılı)
+
+`public/data.json` içindeki `mufredatSurumleri`, programı zamanla değişen bölümlerin tarihli sürümlerini tutar. En yeni sürüm `dersProgramlari[bölüm]` verisini kullanır, eski sürümler kendi `donemler` dizisini taşır. GPA ve Curriculum GPA ekranlarında bu bölümler için **Giriş yılı** ve **Müfredat** seçicisi görünür; elle seçim giriş yılına göre seçimin önüne geçer. Satır kimlikleri sürümler arasında aynı ders için aynı kaldığından kayıtlı notlar korunur.
+
+| Bölüm | Sürümler | Dayanak (18 Aralık 2026 kontrolü) |
+| --- | --- | --- |
+| YBS | Güz 2024+, Güz 2023 – Bahar 2024, Güz 2013 – Bahar 2023 | Bölüm müfredat sayfası ve 2013 PDF'i |
+| Uluslararası Ticaret | Güz 2021+, Güz 2021 öncesi | Bölüm ders programı ve eski program PDF'i |
+| Kimya Müh., MBG, BÖTE | Güz 2023+ ve öncesi | Bölüm sayfaları; geçiş yılı sayfada yazmadığı için CHEM 101/102/106'nın BUIS'te ilk açıldığı Güz 2023 esas alındı |
+
+YBS ve Uluslararası Ticaret'te Güz 2026'dan itibaren bazı ortak dersler AD/MIS koduyla açılıyor (BUIS ders programları: MIS 113/116/128/211/213/214/218 ve INTT 125/132/203/227/228/252/277/323/333/334 en son 2025/2026'da açıldı). Bu satırlar yeni kodu gösterir, `oldCodes` ile eski kodu da yazar. `equivalents` bölümün kabul ettiği eşdeğer dersleri (ör. CHEM 101 ↔ CHEM 103) tutar.
+
+Turizm İşletmeciliği'nde TRM 231/257/263/335/355/409 Güz 2026'da açılmadı, fakat yeni program bölüm sitesinde yayımlanmadığı için veri değiştirilmedi. Diğer bölümler bu çalışmada sürüm açısından ayrıca doğrulanmadı.
+
+## BUIS'ten not aktarma
+
+GPA ve Curriculum GPA'daki **BUIS'ten notlarımı aktar**, BUIS Academic Records (`/scripts/stuinfar.asp`) sayfasından kopyalanan metni tarayıcıda okur. Toolbox BUIS'e istek atmaz (BUIS başka sitelerden gelen istekleri kabul etmez), metni saklamaz; yalnızca onaylanan notlar her zamanki gibi yerel depoya yazılır.
+
+- Öğrenci numarasının ilk dört hanesi giriş yılı olarak alınır. Elle müfredat seçilmemişse transkripte en çok uyan sürüm önerilir (yeni programa geçirilmiş öğrenciler için).
+- Tekrarlanan derste son not sayılır; önceki not "eski not" olarak yazılır. W/P gibi ortalamaya girmeyen ve devam eden dersler atlanır. BUIS'teki F, FF olarak işlenir.
+- Zorunlu dersler kendi, eski veya eşdeğer koduyla satırına; kalanlar aynı kredili boş seçmeli satırına, yoksa alındığı döneme ek ders olarak yazılır. Curriculum GPA için aynı dersler havuza eklenir.
+- Önizleme her dersi gideceği satırla (müfredat, yeni kodu, seçmeli, ek ders) tabloda gösterir; aktarılan notlarla hesaplanan GPA'yı BUIS'teki GPA ile karşılaştırır.
+
 ## Notların saklanması
 
 GPA ve Curriculum GPA son seçilen bölümü açar. Her bölümün notları aynı tarayıcı profilinde saklanır. Zorunlu dersin notunu bir ekranda değiştirince diğerinde de görünür. GPA ekranı tekrar notlarını, seçmeli alanlardaki düzenlemeleri ve ek dersleri korur. Curriculum GPA ders havuzunu ve her bölümdeki seçmeli atamalarını hatırlar. Havuzdan bir dersi kutuya sürükleyebilir veya boş kutudan seçebilirsin.

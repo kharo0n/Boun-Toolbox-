@@ -1,25 +1,13 @@
 import { foldSearch } from './lib/text';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useGradeDepartment, useGrades, useOldGrades, useRepeatMode, useCourseEdits, useElectives, saveHint, saveError } from './lib/gradeStorage';
 import type { Course } from './lib/gradeStorage';
+import { departmentName } from './lib/curriculum';
+import { useAppData, useCurriculum } from './lib/useCurriculum';
 import SiteNav from './components/SiteNav';
+import CurriculumVersionBar from './components/CurriculumVersionBar';
+import TranscriptImport from './components/TranscriptImport';
 import './GPACalculator.css';
-
-
-interface Department {
-  id: string;
-  name: string;
-}
-
-interface Faculty {
-  ad: string;
-  bolumler: Department[];
-}
-
-interface AppData {
-  fakulteler: Faculty[];
-  dersProgramlari: Record<string, Course[][]>;
-}
 
 const gradePoints: Record<string, number> = {
   AA: 4.0, BA: 3.5, BB: 3.0, CB: 2.5, CC: 2.0, DC: 1.5, DD: 1.0, FF: 0.0,
@@ -27,8 +15,7 @@ const gradePoints: Record<string, number> = {
 const gradeOptions = ['', 'AA', 'BA', 'BB', 'CB', 'CC', 'DC', 'DD', 'FF'];
 
 export default function GPACalculator() {
-  const [loadError, setLoadError] = useState(false);
-  const [appData, setAppData] = useState<AppData | null>(null);
+  const { appData, loadError } = useAppData();
   const { selectedDeptId, setSelectedDeptId, storageError } = useGradeDepartment();
   const [courseEdits, setCourseEdits] = useCourseEdits(selectedDeptId);
   const [searchTerm, setSearchTerm] = useState("");
@@ -39,13 +26,7 @@ export default function GPACalculator() {
   const [oldGrades, setOldGrades] = useOldGrades(selectedDeptId);
   const [repeatMode, setRepeatMode] = useRepeatMode(selectedDeptId);
   const [newElectiveCourses, setNewElectiveCourses] = useElectives(selectedDeptId);
-
-  useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data.json`)
-      .then(res => { if (!res.ok) throw new Error('Catalogue request failed'); return res.json(); })
-      .then(setAppData)
-      .catch(() => setLoadError(true));
-  }, []);
+  const curriculum = useCurriculum(appData, selectedDeptId);
 
   const handleGradeChange = (id: string, val: string) => setGrades(prev => ({ ...prev, [id]: val }));
   const handleOldGradeChange = (id: string, val: string) => setOldGrades(prev => ({ ...prev, [id]: val }));
@@ -133,8 +114,7 @@ export default function GPACalculator() {
 
   const calculateTotalGPA = () => {
     if (!appData || !selectedDeptId) return "0.00";
-    const allSemesters = appData.dersProgramlari[selectedDeptId];
-    if (!allSemesters) return "0.00";
+    const allSemesters = curriculum.semesters;
 
     let totalPoints = 0;
     let totalCredits = 0;
@@ -165,18 +145,8 @@ export default function GPACalculator() {
     return totalCredits === 0 ? "0.00" : (totalPoints / totalCredits).toFixed(2);
   };
 
-  const currentProgram = selectedDeptId && appData ? appData.dersProgramlari[selectedDeptId] : [];
-
-  let selectedDeptName = "";
-  if (appData && selectedDeptId) {
-    for (const fac of appData.fakulteler) {
-      const found = fac.bolumler.find(d => d.id === selectedDeptId);
-      if (found) {
-        selectedDeptName = found.name;
-        break;
-      }
-    }
-  }
+  const currentProgram = selectedDeptId && appData ? curriculum.semesters : [];
+  const selectedDeptName = departmentName(appData, selectedDeptId);
 
   const totalGPA = calculateTotalGPA();
 
@@ -270,6 +240,8 @@ export default function GPACalculator() {
             </div>
           ) : (
             <>
+              <CurriculumVersionBar {...curriculum} />
+              <TranscriptImport data={appData} dept={selectedDeptId} onSelectDept={selectDept} />
               <div className="catalog-grid">
                 {currentProgram && currentProgram.length > 0 ? (
                   currentProgram.map((semesterCourses, index) => {
@@ -300,7 +272,7 @@ export default function GPACalculator() {
                                       <option value="">{course.code}</option>
                                       {course.options?.map(o => <option key={o} value={o}>{o}</option>)}
                                     </select>
-                                  ) : course.code}
+                                  ) : <CourseCode course={course} />}
                                 </div>
                                 <div className="col-name">
                                   {course.type === 'customInput' ? (
@@ -443,5 +415,15 @@ export default function GPACalculator() {
         </main>
       </div>
     </div>
+  );
+}
+
+function CourseCode({ course }: { course: Course }) {
+  return (
+    <>
+      <span className="course-code-main">{course.code}</span>
+      {course.oldCodes?.length ? <span className="course-code-note" title="Bu ders daha önce bu kodla açılıyordu">eski kod: {course.oldCodes.join(', ')}</span> : null}
+      {course.equivalents?.length ? <span className="course-code-note" title="Bölümün kabul ettiği eşdeğer ders">eşdeğer: {course.equivalents.join(', ')}</span> : null}
+    </>
   );
 }
