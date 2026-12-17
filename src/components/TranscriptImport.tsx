@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { ClipboardEvent } from 'react';
 import { departmentName, resolveCurriculum, versionsFor } from '../lib/curriculum';
+import { weightedGpa } from '../lib/grades';
 import type { AppData } from '../lib/curriculum';
 import {
   useAssignments, useCourseEdits, useCoursePool, useElectives, useEntryYear, useGrades, useOldGrades, useRepeatMode, useVersionChoice,
@@ -12,7 +13,6 @@ import { displayName } from '../lib/text';
 import './CurriculumTools.css';
 
 const RECORDS_URL = 'https://registration.bogazici.edu.tr/scripts/stuinfar.asp';
-const points: Record<string, number> = { AA: 4, BA: 3.5, BB: 3, CB: 2.5, CC: 2, DC: 1.5, DD: 1, FF: 0 };
 const extraId = (code: string) => `elective-buis-${code.replace(/\s+/g, '').toLowerCase()}`;
 const poolId = (code: string) => `pool-buis-${code.replace(/\s+/g, '').toLowerCase()}`;
 
@@ -97,7 +97,7 @@ export default function TranscriptImport({ data, dept, onSelectDept }: Props) {
   const otherDept = transcriptDept && transcriptDept !== dept ? transcriptDept : '';
 
   const credits = rows.reduce((sum, r) => sum + r.credits, 0);
-  const gpa = credits ? rows.reduce((sum, r) => sum + points[r.grade] * r.credits, 0) / credits : 0;
+  const gpa = weightedGpa(rows);
   const buisGpa = transcript?.gpa;
   const gpaMatches = buisGpa !== undefined && Math.abs(gpa - buisGpa) < 0.005;
 

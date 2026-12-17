@@ -1,5 +1,6 @@
 import type { Course } from './gradeStorage';
 import { acceptedCodes, normalizeCode } from './curriculum';
+import { LETTER_GRADES } from './grades';
 
 /**
  * Reads the text of BUIS "Academic Records" (/scripts/stuinfar.asp) as copied from the browser.
@@ -27,7 +28,7 @@ export interface Transcript {
 }
 
 /** Letter grades that enter the GPA. BUIS writes a fail as F on newer records. */
-export const GPA_GRADES = new Set(['AA', 'BA', 'BB', 'CB', 'CC', 'DC', 'DD', 'FF', 'F']);
+export const GPA_GRADES = new Set([...LETTER_GRADES, 'F']);
 const ANY_GRADE = /^(AA|BA|BB|CB|CC|DC|DD|FF|F|P|NP|W|I|T|S|U|EX|NA|IP|NC|ND|E)$/;
 const CODE = /^([A-Z]{2,5})\s*(\d{2}[0-9A-Z])\s*\.\s*(\d{2})\b\s*(.*)$/;
 const TERM = /Semester\s*:\s*(\d{4}\/\d{4}-[123])/i;

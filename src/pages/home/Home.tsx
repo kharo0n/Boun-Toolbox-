@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import SiteNav from './components/SiteNav';
-import metadata from './data/courseMetadata.json';
-import { formatUpdated, semesterLabel } from './lib/text';
+import SiteNav from '../../components/SiteNav';
+import metadata from '../../data/courseMetadata.json';
+import { formatUpdated, semesterLabel } from '../../lib/text';
 import './Home.css';
 
 const tools = [

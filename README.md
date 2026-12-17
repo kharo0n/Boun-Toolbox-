@@ -16,6 +16,26 @@ npm run build
 
 `dist/` statik sunucuya yüklenebilir. Göreli Vite tabanı ve hash yönlendirme sayesinde GitHub Pages alt dizinlerinde de çalışır (`/#/planner`, `/#/gpa`, `/#/curriculum`). Eski `/planner` gibi doğrudan yollar yerine hash bağlantıları kullanılır.
 
+## Klasör yapısı
+
+```
+src/
+  main.tsx, App.tsx, index.css   giriş noktası, yönlendirme, ortak tasarım değişkenleri (--bt-*)
+  pages/                         her sayfa kendi klasöründe, stiliyle birlikte
+    home/                        ana sayfa
+    planner/                     Ders Programı ve Kayıt Asistanı
+    gpa/                         GPA Hesaplayıcı
+    curriculum-gpa/              Curriculum GPA
+  components/                    birden çok sayfanın kullandığı parçalar (SiteNav, DepartmentPicker, müfredat seçici, BUIS aktarma)
+  lib/                           arayüzden bağımsız, testli mantık (not ölçeği ve GPA, müfredat, transkript, planlayıcı, kayıt)
+  data/                          çekilen ders kataloğu
+public/                          data.json (müfredatlar) ve BUIS yardımcı scripti
+scripts/                         veri güncelleme
+tests/                           node:test testleri
+```
+
+Not ölçeği ve ağırlıklı ortalama yalnızca `src/lib/grades.ts` içinde tanımlıdır; sayfalar bu dosyayı kullanır.
+
 ## Resmî ders verisini güncelleme
 
 ```sh

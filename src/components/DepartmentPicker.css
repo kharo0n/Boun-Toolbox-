@@ -1,0 +1,29 @@
+/* Faculty and department list shared by GPA and Curriculum GPA. Pages load lazily, so no page variables here. */
+.dept-picker-faculty { margin-bottom: 5px; }
+.dept-picker-faculty-btn {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  text-align: left; padding: 12px 15px; border: none; border-bottom: 1px solid rgba(0, 0, 0, 0.08); border-radius: 8px;
+  background: #faf9f7; color: #333; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.dept-picker-faculty-btn:hover { background: #e8f4fc; color: #003366; }
+.dept-picker-faculty-btn.open { background: linear-gradient(135deg, #00aeef 0%, #0077cc 100%); color: #fff; }
+.dept-picker-faculty-btn .arrow { font-size: 0.7rem; transition: transform 0.2s; }
+.dept-picker-faculty-btn.open .arrow { transform: rotate(180deg); }
+
+.dept-picker-list { list-style: none; padding: 0; margin: 0; }
+.dept-picker-list.is-nested { background: #faf9f7; padding: 8px 0; border-radius: 8px; margin-top: 5px; }
+.dept-picker-list li button {
+  width: 100%; text-align: left; padding: 10px 15px 10px 25px; background: none; border: none; border-left: 3px solid transparent;
+  cursor: pointer; color: #666; font-size: 0.85rem; transition: all 0.2s;
+}
+.dept-picker-list li button:hover,
+.dept-picker-list li button.active { color: #00aeef; background: #e8f4fc; border-left-color: #00aeef; font-weight: 600; }
+
+/* Compact: Curriculum GPA's narrow sidebar. */
+.dept-picker.is-compact { margin-top: 6px; }
+.is-compact .dept-picker-faculty { margin-bottom: 4px; }
+.is-compact .dept-picker-faculty-btn { padding: 9px 10px; border-bottom: none; border-radius: 6px; background: #f5f5f5; font-size: 0.8rem; }
+.is-compact .dept-picker-faculty-btn.open { background: #003366; }
+.is-compact .dept-picker-faculty-btn .arrow { font-size: 0.65rem; }
+.is-compact .dept-picker-list.is-nested { background: #fafafa; border-radius: 6px; padding: 6px 0; margin-top: 3px; }
+.is-compact .dept-picker-list li button { padding: 7px 10px 7px 18px; border-left-width: 2px; font-size: 0.78rem; transition: all 0.15s; }

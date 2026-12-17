@@ -1,26 +1,22 @@
-import { foldSearch } from './lib/text';
 import { useState } from 'react';
-import { useGradeDepartment, useGrades, useOldGrades, useRepeatMode, useCourseEdits, useElectives, saveHint, saveError } from './lib/gradeStorage';
-import type { Course } from './lib/gradeStorage';
-import { departmentName } from './lib/curriculum';
-import { useAppData, useCurriculum } from './lib/useCurriculum';
-import SiteNav from './components/SiteNav';
-import CurriculumVersionBar from './components/CurriculumVersionBar';
-import TranscriptImport from './components/TranscriptImport';
+import { useGradeDepartment, useGrades, useOldGrades, useRepeatMode, useCourseEdits, useElectives, saveHint, saveError } from '../../lib/gradeStorage';
+import type { Course } from '../../lib/gradeStorage';
+import { departmentName } from '../../lib/curriculum';
+import { LETTER_GRADES, formatGpa, isLetterGrade, weightedGpa } from '../../lib/grades';
+import { useAppData, useCurriculum } from '../../lib/useCurriculum';
+import SiteNav from '../../components/SiteNav';
+import CurriculumVersionBar from '../../components/CurriculumVersionBar';
+import DepartmentPicker from '../../components/DepartmentPicker';
+import TranscriptImport from '../../components/TranscriptImport';
 import './GPACalculator.css';
 
-const gradePoints: Record<string, number> = {
-  AA: 4.0, BA: 3.5, BB: 3.0, CB: 2.5, CC: 2.0, DC: 1.5, DD: 1.0, FF: 0.0,
-};
-const gradeOptions = ['', 'AA', 'BA', 'BB', 'CB', 'CC', 'DC', 'DD', 'FF'];
+const gradeOptions = ['', ...LETTER_GRADES];
 
 export default function GPACalculator() {
   const { appData, loadError } = useAppData();
   const { selectedDeptId, setSelectedDeptId, storageError } = useGradeDepartment();
   const [courseEdits, setCourseEdits] = useCourseEdits(selectedDeptId);
   const [searchTerm, setSearchTerm] = useState("");
-
-  const [openFaculties, setOpenFaculties] = useState<Record<string, boolean>>({});
 
   const [grades, setGrades] = useGrades(selectedDeptId);
   const [oldGrades, setOldGrades] = useOldGrades(selectedDeptId);
@@ -66,10 +62,6 @@ export default function GPACalculator() {
     }));
   };
 
-  const toggleFaculty = (facultyName: string) => {
-    setOpenFaculties(prev => ({ ...prev, [facultyName]: !prev[facultyName] }));
-  };
-
   const removeElective = (semester: number, id: string) => {
     setNewElectiveCourses(previous => ({
       ...previous, [semester]: previous[semester].filter(course => course.id !== id),
@@ -86,69 +78,17 @@ export default function GPACalculator() {
     });
   };
 
-  const calculateSPA = (courses: Course[], semesterIndex: number) => {
-    let totalPoints = 0;
-    let totalCredits = 0;
-
-    for (const c of courses) {
-      const g = grades[c.id];
-      const p = gradePoints[g];
-      if (p !== undefined) {
-        totalPoints += p * c.credits;
-        totalCredits += c.credits;
-      }
-    }
-
-    const newCourses = newElectiveCourses[semesterIndex] || [];
-    for (const c of newCourses) {
-      const g = grades[c.id];
-      const p = gradePoints[g];
-      if (p !== undefined) {
-        totalPoints += p * c.credits;
-        totalCredits += c.credits;
-      }
-    }
-
-    return totalCredits === 0 ? "0.00" : (totalPoints / totalCredits).toFixed(2);
-  };
-
-  const calculateTotalGPA = () => {
-    if (!appData || !selectedDeptId) return "0.00";
-    const allSemesters = curriculum.semesters;
-
-    let totalPoints = 0;
-    let totalCredits = 0;
-
-    allSemesters.forEach((semester, semesterIndex) => {
-      semester.forEach(c => {
-        const currentGrade = grades[c.id];
-        const g = gradePoints[currentGrade] !== undefined ? currentGrade : repeatMode[c.id] ? oldGrades[c.id] : currentGrade;
-        const p = gradePoints[g];
-        if (p !== undefined) {
-          totalPoints += p * c.credits;
-          totalCredits += c.credits;
-        }
-      });
-
-      const newCourses = newElectiveCourses[semesterIndex] || [];
-      newCourses.forEach(c => {
-        const currentGrade = grades[c.id];
-        const g = gradePoints[currentGrade] !== undefined ? currentGrade : repeatMode[c.id] ? oldGrades[c.id] : currentGrade;
-        const p = gradePoints[g];
-        if (p !== undefined) {
-          totalPoints += p * c.credits;
-          totalCredits += c.credits;
-        }
-      });
-    });
-
-    return totalCredits === 0 ? "0.00" : (totalPoints / totalCredits).toFixed(2);
-  };
+  const semesterRows = (index: number) => [...curriculum.semesters[index], ...(newElectiveCourses[index] ?? [])];
+  /** A repeated course counts with its old grade until the new one is entered. */
+  const countedGrade = (id: string) => (isLetterGrade(grades[id]) || !repeatMode[id] ? grades[id] : oldGrades[id]);
+  const semesterGpa = (index: number) =>
+    formatGpa(weightedGpa(semesterRows(index).map(c => ({ grade: grades[c.id], credits: c.credits }))));
+  const totalGPA = selectedDeptId && appData
+    ? formatGpa(weightedGpa(curriculum.semesters.flatMap((_, i) => semesterRows(i)).map(c => ({ grade: countedGrade(c.id), credits: c.credits }))))
+    : formatGpa(0);
 
   const currentProgram = selectedDeptId && appData ? curriculum.semesters : [];
   const selectedDeptName = departmentName(appData, selectedDeptId);
-
-  const totalGPA = calculateTotalGPA();
 
   return (
     <div className="app-container">
@@ -182,52 +122,7 @@ export default function GPACalculator() {
         {loadError && <p role="alert">Bölüm verileri yüklenemedi. Lütfen sayfayı yenileyin.</p>}
         <aside className="sidebar">
           <h3>Fakülteler</h3>
-          <div className="faculty-list">
-            {searchTerm ? (
-              <ul className="dept-list">
-                {appData?.fakulteler.flatMap(f => f.bolumler)
-                  .filter(d => foldSearch(d.name).includes(foldSearch(searchTerm.trim())))
-                  .map(dept => (
-                    <li key={dept.id}>
-                      <button
-                        className={selectedDeptId === dept.id ? "active" : ""}
-                        onClick={() => { selectDept(dept.id); }}
-                      >
-                        {dept.name}
-                      </button>
-                    </li>
-                  ))
-                }
-              </ul>
-            ) : (
-              appData?.fakulteler.map(fac => (
-                <div key={fac.ad} className="faculty-group">
-                  <button
-                    className={`faculty-btn ${openFaculties[fac.ad] ? 'open' : ''}`}
-                    onClick={() => toggleFaculty(fac.ad)}
-                  >
-                    {fac.ad}
-                    <span className="arrow">▼</span>
-                  </button>
-
-                  {openFaculties[fac.ad] && (
-                    <ul className="dept-list sub-list">
-                      {fac.bolumler.map(dept => (
-                        <li key={dept.id}>
-                          <button
-                            className={selectedDeptId === dept.id ? "active" : ""}
-                            onClick={() => { selectDept(dept.id); }}
-                          >
-                            {dept.name}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))
-            )}
-          </div>
+          <DepartmentPicker data={appData} selectedId={selectedDeptId} onSelect={selectDept} query={searchTerm} />
         </aside>
 
         <main className="content-area">
@@ -246,7 +141,7 @@ export default function GPACalculator() {
                 {currentProgram && currentProgram.length > 0 ? (
                   currentProgram.map((semesterCourses, index) => {
                     const semesterNo = index + 1;
-                    const spa = calculateSPA(semesterCourses, index);
+                    const spa = semesterGpa(index);
 
                     return (
                       <div className="semester-block" key={index}>
