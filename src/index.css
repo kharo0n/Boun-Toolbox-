@@ -101,7 +101,7 @@ a { color: var(--bt-blue-600); }
 .btn-secondary { background: var(--bt-surface); color: var(--bt-text); border-color: var(--bt-border-strong); }
 .btn-secondary:hover:not(:disabled) { border-color: var(--bt-blue-500); color: var(--bt-blue-600); }
 .btn-quiet { background: transparent; color: var(--bt-text-2); }
-.btn-quiet:hover:not(:disabled) { background: rgba(15, 31, 51, 0.06); }
+.btn-quiet:hover:not(:disabled) { background: var(--ui-hover); }
 .btn-danger-quiet { background: transparent; color: var(--bt-danger); }
 .btn-danger-quiet:hover:not(:disabled) { background: var(--bt-danger-bg); }
 .btn-sm { min-height: 32px; padding: 5px 11px; font-size: 0.84rem; }

@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import './CoursePlanner.css';
 import SiteNav from '../../components/SiteNav';
 import courseData from '../../data/allCourses.json';
@@ -13,8 +14,8 @@ import { displayName, formatUpdated, semesterLabel } from '../../lib/text';
 const catalogue = buildCatalogue(courseData as Record<string, RawCourse>);
 const storageKey = `boun-toolbox:planner:${metadata.semester}`;
 /** Background and accent per course; LAB/P.S. share their lecture's colour and are drawn dashed. */
-const palette = [['#e8f1fd', '#1d74d8'], ['#f1ebfd', '#7c4ddb'], ['#e7f6ec', '#1f9254'], ['#fff1df', '#d9822b'],
-  ['#fdebef', '#d6456b'], ['#e2f5f6', '#138a94'], ['#fbf5da', '#a67f00'], ['#eceffd', '#4656c9']];
+// The colours themselves live in theme.css (--course-N-bg / --course-N) so they follow light and dark.
+const palette = Array.from({ length: 8 }, (_, i) => [`var(--course-${i}-bg)`, `var(--course-${i})`]);
 const colorFor = (code: string) => palette[[...normalizeCode(code)].reduce((s, c) => s + c.charCodeAt(0), 0) % palette.length];
 const slotText = (course: Course) => courseSlots(course).map(s => `${DAY_LABELS[s.day]} ${s.hour}:00${s.room ? ` · ${s.room}` : ''}`).join('  /  ');
 const missingTypes = (course: Course, keys: string[]) => {
@@ -31,9 +32,14 @@ export default function CoursePlanner() {
   const [noConflict, setNoConflict] = useState(false);
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [message, setMessage] = useState('');
+  // The home page links to the assistant with ?asistan; it opens once the plan has a course to register.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const askedForAssistant = searchParams.has('asistan');
+  const hasLecture = selectedKeys.some(key => catalogue.find(c => c.key === key)?.sessionType === 'lecture');
+  const [message, setMessage] = useState(() => askedForAssistant && !hasLecture ? 'Kayıt Asistanı için önce programına ders ekle.' : '');
   const [storageError, setStorageError] = useState(false);
-  const [showAssistant, setShowAssistant] = useState(false);
+  const [showAssistant, setShowAssistant] = useState(() => askedForAssistant && hasLecture);
+  useEffect(() => { if (askedForAssistant) setSearchParams({}, { replace: true }); }, [askedForAssistant, setSearchParams]);
   const [tab, setTab] = useState<Tab>(() => selectedKeys.length ? 'program' : 'search');
   const [toast, setToast] = useState<Toast | null>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
@@ -110,7 +116,7 @@ export default function CoursePlanner() {
     try {
       const { default: html2canvas } = await import('html2canvas');
       const canvas = await html2canvas(calendarRef.current, {
-        backgroundColor: '#ffffff', scale: 2,
+        backgroundColor: getComputedStyle(calendarRef.current).backgroundColor || '#ffffff', scale: 2,
         onclone: doc => {
           const grid = doc.querySelector<HTMLElement>('.cp-grid');
           if (grid) { grid.style.height = 'auto'; grid.style.overflow = 'visible'; grid.style.minWidth = '860px'; }
