@@ -133,7 +133,7 @@ export default function CoursePlanner() {
     { id: 'search', label: 'Ders ara' }, { id: 'program', label: 'Program' }, { id: 'selected', label: 'Seçilenler', count: lectures.length },
   ];
 
-  return <div className="cp">
+  return <div className="cp themed">
     <SiteNav />
     <header className="cp-toolbar">
       <div className="cp-toolbar-inner">

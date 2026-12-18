@@ -4,7 +4,15 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a2a52" />
+    <meta name="theme-color" content="#003368" />
+    <script>
+      // Set the theme before the first paint so a dark page never flashes light.
+      try {
+        var saved = localStorage.getItem('boun-toolbox:theme');
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved
+          : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch (e) { /* storage blocked: the app sets it */ }
+    </script>
     <meta name="description" content="Boğaziçi öğrencileri için ders programı planlayıcı, BUIS kayıt asistanı ve GPA hesaplayıcı." />
     <title>BOUN Toolbox</title>
   </head>

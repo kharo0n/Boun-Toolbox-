@@ -29,7 +29,7 @@ const steps = [
 ];
 
 export default function Home() {
-  return <div className="home">
+  return <div className="home themed">
     <SiteNav />
     <header className="home-hero">
       <div className="home-hero-inner">

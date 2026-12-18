@@ -1,0 +1,104 @@
+/*
+ * Theme for the redesigned pages (home, planner, site navigation).
+ * Light values follow BUIS (registration.bogazici.edu.tr); dark keeps the same structure.
+ * The GPA pages do not use these tokens and stay as they are.
+ */
+:root {
+  --ui-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ui-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ui-nav: #003368;
+  --ui-nav-text: rgba(255, 255, 255, 0.82);
+  --ui-nav-hover: rgba(255, 255, 255, 0.1);
+  --ui-nav-active: rgba(255, 255, 255, 0.16);
+  --ui-nav-line: rgba(255, 255, 255, 0.22);
+
+  --ui-bg: #eef1f4;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #f4f7f9;
+  --ui-well: #e6eaed;
+  --ui-border: #d2d7dc;
+  --ui-border-strong: #959ba2;
+  --ui-text: #333333;
+  --ui-text-2: #555555;
+  --ui-muted: #666666;
+
+  --ui-accent: #234f91;
+  --ui-accent-strong: #173b70;
+  --ui-accent-soft: #e8eef7;
+  --ui-head: #2f5c99;
+  --ui-sky: #00a7ff;
+  --ui-focus: rgba(82, 168, 236, 0.6);
+
+  --ui-success: #2f7d32;
+  --ui-success-bg: #e5f4e6;
+  --ui-warn: #8a5a00;
+  --ui-warn-bg: #fdf3dc;
+  --ui-danger: #c9302c;
+  --ui-danger-bg: #fbe9e8;
+}
+
+:root[data-theme='dark'] {
+  --ui-nav: #0b2140;
+  --ui-nav-line: rgba(255, 255, 255, 0.16);
+
+  --ui-bg: #12171d;
+  --ui-surface: #1a2129;
+  --ui-surface-2: #222b35;
+  --ui-well: #161c23;
+  --ui-border: #2f3944;
+  --ui-border-strong: #4a5664;
+  --ui-text: #dde3e9;
+  --ui-text-2: #b4bec8;
+  --ui-muted: #8b97a3;
+
+  --ui-accent: #3d7bd6;
+  --ui-accent-strong: #5a92e3;
+  --ui-accent-soft: #1c2a3d;
+  --ui-head: #1f3a5f;
+  --ui-sky: #33b5ff;
+  --ui-focus: rgba(90, 146, 227, 0.55);
+
+  --ui-success: #6fcf7f;
+  --ui-success-bg: #15301f;
+  --ui-warn: #f0b35a;
+  --ui-warn-bg: #33270f;
+  --ui-danger: #ff7b72;
+  --ui-danger-bg: #3a1a1c;
+}
+
+/*
+ * Pages that take part in the theme add `themed` to their root. The older --bt-* tokens their styles
+ * already use are pointed at the theme here, so light and dark work without touching every rule.
+ */
+.themed {
+  --bt-bg: var(--ui-bg);
+  --bt-surface: var(--ui-surface);
+  --bt-surface-2: var(--ui-surface-2);
+  --bt-border: var(--ui-border);
+  --bt-border-strong: var(--ui-border-strong);
+  --bt-text: var(--ui-text);
+  --bt-text-2: var(--ui-text-2);
+  --bt-muted: var(--ui-muted);
+  --bt-navy-900: var(--ui-nav);
+  --bt-navy-800: var(--ui-nav);
+  --bt-navy-700: var(--ui-accent-strong);
+  --bt-blue-600: var(--ui-accent);
+  --bt-blue-500: var(--ui-accent);
+  --bt-blue-50: var(--ui-accent-soft);
+  --bt-sky: var(--ui-sky);
+  --bt-success: var(--ui-success);
+  --bt-success-bg: var(--ui-success-bg);
+  --bt-warn: var(--ui-warn);
+  --bt-warn-bg: var(--ui-warn-bg);
+  --bt-danger: var(--ui-danger);
+  --bt-danger-bg: var(--ui-danger-bg);
+  --bt-font: var(--ui-font);
+  --bt-mono: var(--ui-mono);
+  font-family: var(--ui-font);
+  color: var(--ui-text);
+  background: var(--ui-bg);
+  color-scheme: light;
+}
+:root[data-theme='dark'] .themed { color-scheme: dark; }
+:root[data-theme='dark'] .themed a:not([class]) { color: #7fb5ff; }
