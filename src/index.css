@@ -28,6 +28,21 @@
   --bt-font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --bt-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --bt-nav-h: 56px;
+
+  /* BUIS look, read from registration.bogazici.edu.tr (Bootstrap 2 based). */
+  --buis-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --buis-navy: #003368;
+  --buis-head: #2f5c99;
+  --buis-text: #333;
+  --buis-text-2: #555;
+  --buis-text-3: #666;
+  --buis-line: #ccc;
+  --buis-tile: #f4f7f9;
+  --buis-tile-line: #959ba2;
+  --buis-well: #e6eaed;
+  --buis-btn: #234f91;
+  --buis-btn-line: #173b70;
+  --buis-focus: rgba(82, 168, 236, 0.8);
   color-scheme: light;
 }
 

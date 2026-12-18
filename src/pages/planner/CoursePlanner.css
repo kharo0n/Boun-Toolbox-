@@ -74,6 +74,13 @@
 .cp-name { font-weight: 600; color: var(--bt-text); line-height: 1.3; }
 .cp-card-meta { display: grid; gap: 1px; margin-top: 6px; color: var(--bt-text-2); font-size: 0.84rem; }
 .cp-card-meta span:first-child { font-size: 0.78rem; letter-spacing: 0.2px; color: var(--bt-muted); }
+/* Typography of BUIS "Search Course" cards: same font, sizes, weights and greys. Layout and content stay ours. */
+.cp-card { font-family: var(--buis-font); }
+.cp-card .cp-code { font-family: var(--buis-font); font-size: 15px; font-weight: 700; color: var(--buis-text-2); }
+.cp-card .cp-name { font-size: 15px; font-weight: 400; color: var(--buis-text-3); }
+.cp-card .cp-card-meta { font-size: 13px; color: var(--buis-text-3); }
+.cp-card .cp-card-meta span:first-child { font-size: 15px; letter-spacing: 0; color: var(--buis-text-3); }
+.cp-card .cp-card-meta span:last-child { font-style: italic; }
 .cp-card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
 .cp-dept { font-size: 0.78rem; color: var(--bt-muted); }
 .cp-syllabus { margin-left: auto; font-size: 0.8rem; text-decoration: none; }
