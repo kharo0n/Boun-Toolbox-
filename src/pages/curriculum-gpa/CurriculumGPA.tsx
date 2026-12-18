@@ -182,7 +182,7 @@ export default function CurriculumGPA() {
 
                         return (
                           <div key={course.id} className="curric-pair">
-                            <div className="curric-label" title={[course.oldCodes?.length ? `eski kod: ${course.oldCodes.join(', ')}` : '', course.equivalents?.length ? `eşdeğer: ${course.equivalents.join(', ')}` : ''].filter(Boolean).join(' · ') || undefined}>
+                            <div className="curric-label" title={[course.oldCodes?.length ? `eski ders: ${course.oldCodes.join(', ')}` : '', course.equivalents?.length ? `eşdeğer: ${course.equivalents.join(', ')}` : ''].filter(Boolean).join(' · ') || undefined}>
                               {isElective
                                 ? (course.type === 'select' && course.options
                                   ? course.options[0]?.split(' ')[0] || 'ELEC.'

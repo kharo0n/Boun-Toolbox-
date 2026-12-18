@@ -80,3 +80,33 @@ export function departmentName(data: AppData | null, dept: string) {
   }
   return '';
 }
+
+export interface CourseChange {
+  oldCode: string;
+  newCode: string;
+  name: string;
+  semester: number;
+  /** renamed: same course under a new code; replaced: a new course the department accepts instead. */
+  kind: 'renamed' | 'replaced';
+}
+
+/**
+ * Courses whose code changed in a department, read from every edition: `oldCodes` on a row mean the row
+ * was renamed, `equivalents` on an older edition's row name the course that replaced it.
+ */
+export function curriculumChanges(data: AppData | null, dept: string): CourseChange[] {
+  if (!data) return [];
+  const editions = [data.dersProgramlari[dept] ?? [], ...versionsFor(data, dept).map(v => v.donemler ?? [])];
+  const changes = new Map<string, CourseChange>();
+  const add = (change: CourseChange) => {
+    const key = `${normalizeCode(change.oldCode)}>${normalizeCode(change.newCode)}`;
+    if (!changes.has(key)) changes.set(key, change);
+  };
+  for (const semesters of editions) {
+    semesters.forEach((courses, i) => courses.forEach(course => {
+      for (const oldCode of course.oldCodes ?? []) add({ oldCode, newCode: course.code, name: course.name, semester: i + 1, kind: 'renamed' });
+      for (const newCode of course.equivalents ?? []) add({ oldCode: course.code, newCode, name: course.name, semester: i + 1, kind: 'replaced' });
+    }));
+  }
+  return [...changes.values()].sort((a, b) => a.semester - b.semester || a.newCode.localeCompare(b.newCode));
+}

@@ -106,3 +106,20 @@
   .import-buttons { width: 100%; }
   .import-buttons button { flex: 1; justify-content: center; }
 }
+
+/* ── Changed courses (end of the GPA page) ── */
+.changes { margin-top: 30px; padding: 20px; background: #fff; border: 1px solid #e0e0e0; border-radius: 16px; }
+.changes-title { margin: 0 0 6px; font-size: 1.1rem; font-weight: 700; color: #00aeef; }
+.changes-title span { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(0, 174, 239, 0.12); font-size: 0.8rem; }
+.changes-lead { margin: 0 0 12px; font-size: 0.88rem; color: #666; }
+.changes-scroll { overflow-x: auto; }
+.changes-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.changes-table th { padding: 8px 10px; text-align: left; font-size: 0.78rem; font-weight: 600; color: #888; border-bottom: 2px solid rgba(0, 174, 239, 0.2); }
+.changes-table td { padding: 9px 10px; border-bottom: 1px solid #eee; color: #444; vertical-align: top; }
+.changes-table tr:last-child td { border-bottom: 0; }
+.changes-old { color: #999 !important; text-decoration: line-through; white-space: nowrap; }
+.changes-arrow { color: #bbb !important; padding-left: 0 !important; padding-right: 0 !important; }
+.changes-new { font-weight: 700; color: #003366 !important; white-space: nowrap; }
+.changes-kind { display: block; font-size: 0.72rem; font-weight: 500; color: #888; }
+.changes-source { margin: 12px 0 0; font-size: 0.85rem; }
+.changes-source a { color: #00aeef; }

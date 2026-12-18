@@ -6,6 +6,7 @@ import { LETTER_GRADES, formatGpa, isLetterGrade, weightedGpa } from '../../lib/
 import { useAppData, useCurriculum } from '../../lib/useCurriculum';
 import SiteNav from '../../components/SiteNav';
 import CurriculumVersionBar from '../../components/CurriculumVersionBar';
+import CurriculumChanges from '../../components/CurriculumChanges';
 import DepartmentPicker from '../../components/DepartmentPicker';
 import TranscriptImport from '../../components/TranscriptImport';
 import './GPACalculator.css';
@@ -305,6 +306,7 @@ export default function GPACalculator() {
                   </div>
                 )}
               </div>
+              <CurriculumChanges data={appData} dept={selectedDeptId} />
             </>
           )}
         </main>
@@ -317,7 +319,7 @@ function CourseCode({ course }: { course: Course }) {
   return (
     <>
       <span className="course-code-main">{course.code}</span>
-      {course.oldCodes?.length ? <span className="course-code-note" title="Bu ders daha önce bu kodla açılıyordu">eski kod: {course.oldCodes.join(', ')}</span> : null}
+      {course.oldCodes?.length ? <span className="course-code-note" title="Bu ders daha önce bu kodla açılıyordu">eski ders: {course.oldCodes.join(', ')}</span> : null}
       {course.equivalents?.length ? <span className="course-code-note" title="Bölümün kabul ettiği eşdeğer ders">eşdeğer: {course.equivalents.join(', ')}</span> : null}
     </>
   );

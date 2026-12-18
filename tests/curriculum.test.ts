@@ -57,3 +57,13 @@ test('an old-coded transcript fills the renamed rows of the current MIS programm
     ['ybs-s1-mis125', 'MIS 125', 'MIS 125'],
   ]);
 });
+
+test('changed courses list renames and replacements once each', async () => {
+  const { curriculumChanges } = await import('../src/lib/curriculum');
+  const mis = curriculumChanges(data, 'ybs');
+  assert.ok(mis.some(c => c.oldCode === 'MIS 113' && c.newCode === 'AD 220' && c.kind === 'renamed'));
+  assert.equal(new Set(mis.map(c => `${c.oldCode}>${c.newCode}`)).size, mis.length);
+  const che = curriculumChanges(data, 'che');
+  assert.ok(che.some(c => c.oldCode === 'CHEM 103' && c.newCode === 'CHEM 101' && c.kind === 'replaced'));
+  assert.deepEqual(curriculumChanges(data, 'no-such-dept'), []);
+});
