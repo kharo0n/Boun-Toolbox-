@@ -13,6 +13,9 @@ import { displayName, formatUpdated, semesterLabel } from '../../lib/text';
 
 const catalogue = buildCatalogue(courseData as Record<string, RawCourse>);
 const storageKey = `boun-toolbox:planner:${metadata.semester}`;
+// Early in a term BUIS lists the courses before their days, hours and rooms, and before the HSS list.
+const hoursAnnounced = catalogue.some(course => course.days?.length);
+const hssPublished = !/login\.aspx/i.test(metadata.hssUrl);
 /** Background and accent per course; LAB/P.S. share their lecture's colour and are drawn dashed. */
 // The colours themselves live in theme.css (--course-N-bg / --course-N) so they follow light and dark.
 const palette = Array.from({ length: 8 }, (_, i) => [`var(--course-${i}-bg)`, `var(--course-${i})`]);
@@ -97,7 +100,7 @@ export default function CoursePlanner() {
     const adding = !selectedKeys.includes(course.key);
     setSelectedKeys(keys => toggleCourse(keys, course, catalogue));
     if (adding && course.sessionType === 'lecture') {
-      setToast({ text: `${course.code} programa eklendi.`, action: window.matchMedia('(max-width: 900px)').matches ? { label: 'Programı gör', run: () => setTab('program') } : undefined });
+      setToast({ text: `${course.code} programa eklendi.`, action: window.matchMedia('(max-width: 720px)').matches ? { label: 'Programı gör', run: () => setTab('program') } : undefined });
     }
   };
   const remove = (course: Course) => setSelectedKeys(keys => course.sessionType === 'lecture'
@@ -146,8 +149,8 @@ export default function CoursePlanner() {
         <div className="cp-heading">
           <h1>Ders Programı</h1>
           <p>{semesterLabel(metadata.semester)} · {metadata.sectionCount.toLocaleString('tr-TR')} şube · {formatUpdated(metadata.fetchedAt)} güncellendi ·{' '}
-            <a href={metadata.sourceUrl} target="_blank" rel="noreferrer">Resmî program ↗</a> ·{' '}
-            <a href={metadata.hssUrl} target="_blank" rel="noreferrer">HSS-UNRE listesi ↗</a></p>
+            <a href={metadata.sourceUrl} target="_blank" rel="noreferrer">Resmî program ↗</a>
+            {hssPublished && <> · <a href={metadata.hssUrl} target="_blank" rel="noreferrer">HSS-UNRE listesi ↗</a></>}</p>
         </div>
         <div className="cp-stats" aria-live="polite">
           <span className="cp-stat"><strong>{lectures.length}</strong> ders</span>
@@ -172,7 +175,8 @@ export default function CoursePlanner() {
       </div>
     </header>
 
-    {(storageError || message) && <div className="cp-notices">
+    {(storageError || message || !hoursAnnounced) && <div className="cp-notices">
+      {!hoursAnnounced && <p role="status">BUIS bu dönemin gün, saat ve dersliklerini henüz açıklamadı. Dersleri şimdiden ekleyebilirsin; saatler açıklanınca programa kendiliğinden yerleşir.</p>}
       {storageError && <p role="status">Tarayıcı kaydına erişilemiyor. Programın bu sekme açıkken korunur.</p>}
       {message && <p role="alert">{message}</p>}
     </div>}
