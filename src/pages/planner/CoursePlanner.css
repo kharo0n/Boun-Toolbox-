@@ -196,6 +196,21 @@
   .cp-toolbar-inner { padding: 12px 16px; gap: 8px 16px; }
   .cp-heading h1 { font-size: 1.25rem; }
   .cp-heading p { font-size: 0.8rem; }
+  .cp-layout { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr); gap: 12px; padding: 12px 12px 40px; }
+  .cp-kbd { display: none; }
+  .cp-panel { padding: 12px; }
+  .cp-grid { min-width: 0; }
+  .cp-grid-time { padding-right: 4px; font-size: 0.66rem; }
+  .cp-grid-head { font-size: 0.74rem; }
+  .cp-grid-cell { min-height: 44px; padding: 1px; }
+  .cp-block { font-size: 0.62rem; padding: 2px 3px 2px 4px; border-left-width: 2px; }
+  .cp-block strong { white-space: normal; word-break: break-word; }
+  .cp-block span { display: none; }
+  .cp-block-x { display: none; }
+  .cp-row { flex-wrap: wrap; }
+  .cp-row-side { width: 100%; justify-content: flex-end; }
+}
+@media (max-width: 720px) {
   .cp-actions .btn-primary { display: none; } /* the bottom bar carries it */
   .cp-tabs {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; position: sticky; top: var(--bt-nav-h); z-index: 100;
@@ -211,18 +226,6 @@
   .cp-layout[data-tab="program"] .cp-selected,
   .cp-layout[data-tab="selected"] .cp-search,
   .cp-layout[data-tab="selected"] .cp-program { display: none; }
-  .cp-kbd { display: none; }
-  .cp-panel { padding: 12px; }
-  .cp-grid { min-width: 0; }
-  .cp-grid-time { padding-right: 4px; font-size: 0.66rem; }
-  .cp-grid-head { font-size: 0.74rem; }
-  .cp-grid-cell { min-height: 44px; padding: 1px; }
-  .cp-block { font-size: 0.62rem; padding: 2px 3px 2px 4px; border-left-width: 2px; }
-  .cp-block strong { white-space: normal; word-break: break-word; }
-  .cp-block span { display: none; }
-  .cp-block-x { display: none; }
-  .cp-row { flex-wrap: wrap; }
-  .cp-row-side { width: 100%; justify-content: flex-end; }
   .cp-mobile-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 300;
