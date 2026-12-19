@@ -1,0 +1,61 @@
+/* Home in the layout of the BUIS dashboard: section titles over grey panels of tiles. */
+.home { min-height: 100vh; display: flex; flex-direction: column; }
+
+.home-main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 24px 24px 40px; display: grid; gap: 22px; align-content: start; }
+
+.home-section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap;
+  padding-bottom: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--ui-panel);
+}
+.home-section-head h2 { margin: 0; font-size: 18px; font-weight: 400; color: var(--ui-text-2); }
+.home-section-head span { font-size: 13px; color: var(--ui-muted); }
+
+.home-panel { margin: 0; padding: 14px; background: var(--ui-panel); border: 1px solid var(--ui-panel-line); border-radius: 2px; }
+
+/* ── Tiles ── */
+.home-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.home-tile {
+  --corner: var(--ui-tile-blue); --icon: var(--ui-tile-blue-icon);
+  position: relative; overflow: hidden; min-height: 150px; padding: 18px 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  background: var(--ui-tile); border: 1px solid var(--ui-tile-line); border-radius: 3px;
+  color: var(--ui-text); text-decoration: none; transition: border-color 0.15s, background-color 0.15s;
+}
+.home-tile.is-pink { --corner: var(--ui-tile-pink); --icon: var(--ui-tile-pink-icon); }
+.home-tile::after {
+  content: ''; position: absolute; top: 0; right: 0;
+  border-top: 34px solid var(--corner); border-left: 34px solid transparent;
+}
+.home-tile:hover { background: var(--ui-tile-hover); border-color: var(--icon); }
+.home-tile:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+.home-tile-icon { width: 40px; height: 40px; color: var(--icon); }
+.home-tile-title { font-size: 18px; line-height: 1.25; }
+.home-tile-text { font-size: 13px; line-height: 1.35; color: var(--ui-muted); max-width: 220px; }
+
+/* ── Registration steps ── */
+.home-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.home-steps li { display: flex; gap: 12px; padding: 14px; background: var(--ui-tile); border: 1px solid var(--ui-tile-line); border-radius: 3px; }
+.home-step-no {
+  flex: none; width: 26px; height: 26px; display: grid; place-items: center;
+  border-radius: 3px; background: var(--ui-accent); color: #fff; font-size: 14px; font-weight: 700;
+}
+.home-steps h3 { margin: 2px 0 4px; font-size: 15px; font-weight: 700; color: var(--ui-text); }
+.home-steps p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ui-text-2); }
+
+.home-footer { border-top: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-muted); font-size: 12px; padding: 14px 24px; text-align: center; }
+.home-footer p { margin: 3px auto; max-width: 900px; }
+.home-footer a { color: var(--ui-accent); }
+:root[data-theme='dark'] .home-footer a { color: #7fb5ff; }
+
+@media (max-width: 900px) {
+  .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .home-main { padding: 16px 12px 28px; }
+  .home-panel { padding: 10px; }
+  .home-tiles { gap: 8px; }
+  .home-tile { min-height: 128px; padding: 14px 8px; }
+  .home-tile-title { font-size: 15px; }
+  .home-tile-text { display: none; }
+}

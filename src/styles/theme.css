@@ -1,0 +1,148 @@
+/*
+ * Theme for the redesigned pages (home, planner, site navigation).
+ * Light values follow BUIS (registration.bogazici.edu.tr); dark keeps the same structure.
+ * The GPA pages do not use these tokens and stay as they are.
+ */
+:root {
+  --ui-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ui-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ui-nav: #003368;
+  --ui-nav-text: rgba(255, 255, 255, 0.82);
+  --ui-nav-hover: rgba(255, 255, 255, 0.1);
+  --ui-nav-active: rgba(255, 255, 255, 0.16);
+  --ui-nav-line: rgba(255, 255, 255, 0.22);
+
+  --ui-bg: #e1e7eb;
+  --ui-surface: #f4f7f9;
+  --ui-surface-2: #eaeff2;
+  --ui-well: #dde3e8;
+  --ui-border: #c9d0d6;
+  --ui-border-strong: #959ba2;
+  --ui-text: #333333;
+  --ui-text-2: #555555;
+  --ui-muted: #666666;
+
+  --ui-accent: #234f91;
+  --ui-accent-strong: #173b70;
+  --ui-accent-soft: #e8eef7;
+  --ui-head: #2f5c99;
+  --ui-sky: #00a7ff;
+  --ui-focus: rgba(82, 168, 236, 0.6);
+
+  --ui-success: #2f7d32;
+  --ui-success-bg: #e5f4e6;
+  --ui-warn: #8a5a00;
+  --ui-warn-bg: #fdf3dc;
+  --ui-danger: #c9302c;
+  --ui-danger-bg: #fbe9e8;
+
+  /* BUIS dashboard: grey panels holding tiles with a coloured corner. */
+  --ui-panel: #d2d7dc;
+  --ui-panel-line: #bac5cc;
+  --ui-tile: #f4f7f9;
+  --ui-tile-hover: #ffffff;
+  --ui-tile-line: #959ba2;
+  --ui-tile-blue: #00a7ff;
+  --ui-tile-blue-icon: #1389ff;
+  --ui-tile-pink: #fd1287;
+  --ui-tile-pink-icon: #fd1287;
+
+  --ui-hover: rgba(15, 31, 51, 0.07);
+
+  /* Course colours in the planner: a soft fill and a strong accent each. */
+  --course-0-bg: #e8f1fd; --course-0: #1d74d8;
+  --course-1-bg: #f1ebfd; --course-1: #7c4ddb;
+  --course-2-bg: #e7f6ec; --course-2: #1f9254;
+  --course-3-bg: #fff1df; --course-3: #d9822b;
+  --course-4-bg: #fdebef; --course-4: #d6456b;
+  --course-5-bg: #e2f5f6; --course-5: #138a94;
+  --course-6-bg: #fbf5da; --course-6: #a67f00;
+  --course-7-bg: #eceffd; --course-7: #4656c9;
+}
+
+:root[data-theme='dark'] {
+  --ui-nav: #0b2140;
+  --ui-nav-line: rgba(255, 255, 255, 0.16);
+
+  --ui-bg: #12171d;
+  --ui-surface: #1a2129;
+  --ui-surface-2: #222b35;
+  --ui-well: #161c23;
+  --ui-border: #2f3944;
+  --ui-border-strong: #4a5664;
+  --ui-text: #dde3e9;
+  --ui-text-2: #b4bec8;
+  --ui-muted: #8b97a3;
+
+  --ui-accent: #3d7bd6;
+  --ui-accent-strong: #5a92e3;
+  --ui-accent-soft: #1c2a3d;
+  --ui-head: #1f3a5f;
+  --ui-sky: #33b5ff;
+  --ui-focus: rgba(90, 146, 227, 0.55);
+
+  --ui-success: #6fcf7f;
+  --ui-success-bg: #15301f;
+  --ui-warn: #f0b35a;
+  --ui-warn-bg: #33270f;
+  --ui-danger: #ff7b72;
+  --ui-danger-bg: #3a1a1c;
+
+  --ui-panel: #1a2129;
+  --ui-panel-line: #2a333d;
+  --ui-tile: #222b35;
+  --ui-tile-hover: #2a3440;
+  --ui-tile-line: #3a4652;
+  --ui-tile-blue: #0a8fd6;
+  --ui-tile-blue-icon: #4db2ff;
+  --ui-tile-pink: #d4106f;
+  --ui-tile-pink-icon: #ff5aa8;
+
+  --ui-hover: rgba(255, 255, 255, 0.09);
+
+  --course-0-bg: #1a2b42; --course-0: #5a9bea;
+  --course-1-bg: #272040; --course-1: #a07ef0;
+  --course-2-bg: #17301f; --course-2: #4cc27a;
+  --course-3-bg: #35281a; --course-3: #f0a050;
+  --course-4-bg: #3a1d27; --course-4: #f0708f;
+  --course-5-bg: #15302f; --course-5: #3fbcc6;
+  --course-6-bg: #322c14; --course-6: #d9b53a;
+  --course-7-bg: #1f2442; --course-7: #7d8cf0;
+}
+
+/*
+ * Pages that take part in the theme add `themed` to their root. The older --bt-* tokens their styles
+ * already use are pointed at the theme here, so light and dark work without touching every rule.
+ */
+.themed {
+  --bt-bg: var(--ui-bg);
+  --bt-surface: var(--ui-surface);
+  --bt-surface-2: var(--ui-surface-2);
+  --bt-border: var(--ui-border);
+  --bt-border-strong: var(--ui-border-strong);
+  --bt-text: var(--ui-text);
+  --bt-text-2: var(--ui-text-2);
+  --bt-muted: var(--ui-muted);
+  --bt-navy-900: var(--ui-nav);
+  --bt-navy-800: var(--ui-nav);
+  --bt-navy-700: var(--ui-accent-strong);
+  --bt-blue-600: var(--ui-accent);
+  --bt-blue-500: var(--ui-accent);
+  --bt-blue-50: var(--ui-accent-soft);
+  --bt-sky: var(--ui-sky);
+  --bt-success: var(--ui-success);
+  --bt-success-bg: var(--ui-success-bg);
+  --bt-warn: var(--ui-warn);
+  --bt-warn-bg: var(--ui-warn-bg);
+  --bt-danger: var(--ui-danger);
+  --bt-danger-bg: var(--ui-danger-bg);
+  --bt-font: var(--ui-font);
+  --bt-mono: var(--ui-mono);
+  font-family: var(--ui-font);
+  color: var(--ui-text);
+  background: var(--ui-bg);
+  color-scheme: light;
+}
+:root[data-theme='dark'] .themed { color-scheme: dark; }
+:root[data-theme='dark'] .themed a:not([class]) { color: #7fb5ff; }

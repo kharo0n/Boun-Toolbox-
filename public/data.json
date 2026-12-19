@@ -135,36 +135,34 @@
         { "id": "ikt-s8-unr2", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
       ]
     ],
-
-
     "ybs": [
       [
         { "id": "ybs-s1-ec101", "code": "EC 101", "name": "Principles of Microeconomics", "credits": 3, "type": "fixed" },
-        { "id": "ybs-s1-mis113", "code": "MIS 113", "name": "Principles of Management", "credits": 3, "type": "fixed" },
+        { "id": "ybs-s1-mis113", "code": "AD 220", "name": "Management of Organizations", "credits": 3, "type": "fixed", "oldCodes": ["MIS 113"] },
         { "id": "ybs-s1-mis125", "code": "MIS 125", "name": "Introduction to Information Systems and Technology", "credits": 3, "type": "fixed" },
         { "id": "ybs-s1-mis131", "code": "MIS 131", "name": "Introduction to Programming and Algorithms", "credits": 3, "type": "fixed" },
         { "id": "ybs-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" },
-        { "id": "ybs-s1-elective", "code": "Elective", "name": "Unrestricted/HSS/English Elective*", "credits": 3, "type": "customInput" }
+        { "id": "ybs-s1-elective", "code": "Elective", "name": "Unrestricted / HSS / AE Elective*", "credits": 3, "type": "customInput" }
       ],
       [
         { "id": "ybs-s2-ec102", "code": "EC 102", "name": "Principles of Macroeconomics", "credits": 3, "type": "fixed" },
-        { "id": "ybs-s2-mis116", "code": "MIS 116", "name": "Principles of Marketing", "credits": 3, "type": "fixed" },
-        { "id": "ybs-s2-mis128", "code": "MIS 128", "name": "Managerial Communication", "credits": 3, "type": "fixed" },
+        { "id": "ybs-s2-mis116", "code": "AD 242", "name": "Strategic Marketing Management", "credits": 3, "type": "fixed", "oldCodes": ["MIS 116"] },
+        { "id": "ybs-s2-mis128", "code": "AD 204", "name": "Business Communications", "credits": 3, "type": "fixed", "oldCodes": ["MIS 128"] },
         { "id": "ybs-s2-mis132", "code": "MIS 132", "name": "Intermediate Programming", "credits": 3, "type": "fixed" },
         { "id": "ybs-s2-math201", "code": "MATH 201", "name": "Matrix Theory", "credits": 4, "type": "fixed" },
-        { "id": "ybs-s2-elective", "code": "Elective", "name": "Unrestricted/HSS/English Elective*", "credits": 3, "type": "customInput" }
+        { "id": "ybs-s2-elective", "code": "Elective", "name": "Unrestricted / HSS / AE Elective*", "credits": 3, "type": "customInput" }
       ],
       [
-        { "id": "ybs-s3-mis211", "code": "MIS 211", "name": "Financial Accounting", "credits": 3, "type": "fixed" },
-        { "id": "ybs-s3-mis213", "code": "MIS 213", "name": "Applied Statistics I", "credits": 3, "type": "fixed" },
+        { "id": "ybs-s3-mis211", "code": "AD 213", "name": "Financial Accounting", "credits": 3, "type": "fixed", "oldCodes": ["MIS 211"] },
+        { "id": "ybs-s3-mis213", "code": "AD 251", "name": "Managerial Statistics I", "credits": 3, "type": "fixed", "oldCodes": ["MIS 213"] },
         { "id": "ybs-s3-mis233", "code": "MIS 233", "name": "Web Based Application Programming", "credits": 3, "type": "fixed" },
         { "id": "ybs-s3-mis251", "code": "MIS 251", "name": "Information Technology Infrastructures", "credits": 3, "type": "fixed" },
         { "id": "ybs-s3-elective", "code": "Elective", "name": "Unrestricted/HSS Elective", "credits": 3, "type": "customInput" },
         { "id": "ybs-s3-tk221", "code": "TK 221", "name": "Turkish for Native Speakers I", "credits": 2, "type": "fixed" }
       ],
       [
-        { "id": "ybs-s4-mis214", "code": "MIS 214", "name": "Applied Statistics II", "credits": 3, "type": "fixed" },
-        { "id": "ybs-s4-mis218", "code": "MIS 218", "name": "Finance", "credits": 3, "type": "fixed" },
+        { "id": "ybs-s4-mis214", "code": "AD 252", "name": "Managerial Statistics II", "credits": 3, "type": "fixed", "oldCodes": ["MIS 214"] },
+        { "id": "ybs-s4-mis218", "code": "AD 311", "name": "Financial Management", "credits": 3, "type": "fixed", "oldCodes": ["MIS 218"] },
         { "id": "ybs-s4-mis236", "code": "MIS 236", "name": "Database Systems", "credits": 3, "type": "fixed" },
         { "id": "ybs-s4-mis252", "code": "MIS 252", "name": "Business Data Communications & Security", "credits": 3, "type": "fixed" },
         { "id": "ybs-s4-elective", "code": "Elective", "name": "Unrestricted/HSS Elective", "credits": 3, "type": "customInput" },
@@ -397,7 +395,7 @@
         { "id": "pols-s8-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
       ]
     ],
-    "tourism" : [
+    "tourism": [
       [
         { "id": "tur-s1-trm101", "code": "TRM 101", "name": "Intro. to Tourism Ind.", "credits": 3, "type": "fixed" },
         { "id": "tur-s1-trm107", "code": "TRM 107", "name": "Anatolian Civilizations", "credits": 3, "type": "fixed" },
@@ -468,7 +466,7 @@
       [
         { "id": "intt-s1-ec101", "code": "EC 101", "name": "Principles of Microeconomics", "credits": 3, "type": "fixed" },
         { "id": "intt-s1-math105", "code": "MATH 105", "name": "Introduction to Finite Mathematics", "credits": 4, "type": "fixed" },
-        { "id": "intt-s1-intt125", "code": "INTT 125", "name": "Information Systems for Trade", "credits": 3, "type": "fixed" },
+        { "id": "intt-s1-intt125", "code": "MIS 125", "name": "Introduction to Information Systems and Technology", "credits": 3, "type": "fixed", "oldCodes": ["INTT 125"] },
         { "id": "intt-s1-intt142", "code": "INTT 142", "name": "Legal Environment of Business", "credits": 3, "type": "fixed" },
         { "id": "intt-s1-hss", "code": "HSS Elective", "name": "Humanities and Social Sciences", "credits": 3, "type": "customInput" },
         { "id": "intt-s1-lang", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" },
@@ -477,31 +475,31 @@
       [
         { "id": "intt-s2-ec102", "code": "EC 102", "name": "Principles of Macroeconomics", "credits": 3, "type": "fixed" },
         { "id": "intt-s2-math106", "code": "MATH 106", "name": "Introduction to Calculus for Social Sciences", "credits": 4, "type": "fixed" },
-        { "id": "intt-s2-intt132", "code": "INTT 132", "name": "Management and Organizations", "credits": 3, "type": "fixed" },
+        { "id": "intt-s2-intt132", "code": "AD 220", "name": "Management of Organizations", "credits": 3, "type": "fixed", "oldCodes": ["INTT 132"] },
         { "id": "intt-s2-intt162", "code": "INTT 162", "name": "Creative Thinking and Innovation", "credits": 3, "type": "fixed" },
         { "id": "intt-s2-hss", "code": "HSS Elective", "name": "Humanities and Social Sciences", "credits": 3, "type": "customInput" },
         { "id": "intt-s2-lang", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" }
       ],
       [
-        { "id": "intt-s3-intt203", "code": "INTT 203", "name": "Financial Accounting", "credits": 3, "type": "fixed" },
+        { "id": "intt-s3-intt203", "code": "AD 213", "name": "Financial Accounting", "credits": 3, "type": "fixed", "oldCodes": ["INTT 203"] },
         { "id": "intt-s3-intt241", "code": "INTT 241", "name": "International Economic Law", "credits": 3, "type": "fixed" },
-        { "id": "intt-s3-intt227", "code": "INTT 227", "name": "Applied Statistics I", "credits": 3, "type": "fixed" },
+        { "id": "intt-s3-intt227", "code": "AD 251", "name": "Managerial Statistics I", "credits": 3, "type": "fixed", "oldCodes": ["INTT 227"] },
         { "id": "intt-s3-intt211", "code": "INTT 211", "name": "International Trade Theories and Policies", "credits": 3, "type": "fixed" },
         { "id": "intt-s3-lang", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" },
         { "id": "intt-s3-tk221", "code": "TK 221", "name": "Turkish for Native Speakers I", "credits": 2, "type": "fixed" }
       ],
       [
-        { "id": "intt-s4-intt277", "code": "INTT 277", "name": "Financial Decision Making", "credits": 3, "type": "fixed" },
+        { "id": "intt-s4-intt277", "code": "AD 311", "name": "Financial Management", "credits": 3, "type": "fixed", "oldCodes": ["INTT 277"] },
         { "id": "intt-s4-intt212", "code": "INTT 212", "name": "Exchange Rate Regimes and Trade", "credits": 3, "type": "fixed" },
-        { "id": "intt-s4-intt228", "code": "INTT 228", "name": "Applied Statistics II", "credits": 3, "type": "fixed" },
-        { "id": "intt-s4-intt252", "code": "INTT 252", "name": "Principles of Marketing", "credits": 3, "type": "fixed" },
+        { "id": "intt-s4-intt228", "code": "AD 252", "name": "Managerial Statistics II", "credits": 3, "type": "fixed", "oldCodes": ["INTT 228"] },
+        { "id": "intt-s4-intt252", "code": "AD 242", "name": "Strategic Marketing Management", "credits": 3, "type": "fixed", "oldCodes": ["INTT 252"] },
         { "id": "intt-s4-intt254", "code": "INTT 254", "name": "International Trade Operations", "credits": 3, "type": "fixed" },
         { "id": "intt-s4-lang", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" },
         { "id": "intt-s4-tk222", "code": "TK 222", "name": "Turkish for Native Speakers II", "credits": 2, "type": "fixed" }
       ],
       [
         { "id": "intt-s5-intt321", "code": "INTT 321", "name": "Quantitative Analysis and Applications", "credits": 3, "type": "fixed" },
-        { "id": "intt-s5-intt333", "code": "INTT 333", "name": "International Management", "credits": 3, "type": "fixed" },
+        { "id": "intt-s5-intt333", "code": "AD 401", "name": "Globalization and International Management", "credits": 3, "type": "fixed", "oldCodes": ["INTT 333"] },
         { "id": "intt-s5-intt355", "code": "INTT 355", "name": "Electronic Commerce", "credits": 3, "type": "fixed" },
         { "id": "intt-s5-intt375", "code": "INTT 375", "name": "Risk and Insurance", "credits": 3, "type": "fixed" },
         { "id": "intt-s5-unre", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" },
@@ -509,8 +507,8 @@
       ],
       [
         { "id": "intt-s6-intt322", "code": "INTT 322", "name": "Operations and Supply Chain Management", "credits": 3, "type": "fixed" },
-        { "id": "intt-s6-intt323", "code": "INTT 323", "name": "Research Methodology", "credits": 3, "type": "fixed" },
-        { "id": "intt-s6-intt334", "code": "INTT 334", "name": "Business Ethics", "credits": 3, "type": "fixed" },
+        { "id": "intt-s6-intt323", "code": "MIS 323", "name": "Research Methodology", "credits": 3, "type": "fixed", "oldCodes": ["INTT 323"] },
+        { "id": "intt-s6-intt334", "code": "AD 409", "name": "Business Ethics", "credits": 3, "type": "fixed", "oldCodes": ["INTT 334"] },
         { "id": "intt-s6-intt362", "code": "INTT 362", "name": "Economic Integration and EU", "credits": 3, "type": "fixed" },
         { "id": "intt-s6-intt378", "code": "INTT 378", "name": "Trade Financing", "credits": 3, "type": "fixed" },
         { "id": "intt-s6-dept", "code": "DEPT/COMP", "name": "Dept./Comp. Elective", "credits": 3, "type": "customInput" },
@@ -786,14 +784,15 @@
     "che": [
       [
         { "id": "che-s1-che110", "code": "ChE 110", "name": "Intro. Chem & Biosystems Eng.", "credits": 3, "type": "fixed" },
-        { "id": "che-s1-chem103", "code": "CHEM 103", "name": "General Chemistry I", "credits": 3, "type": "fixed" },
-        { "id": "che-s1-chem109", "code": "CHEM 109", "name": "Gen.Chem.Lab.", "credits": 1, "type": "fixed" },
+        { "id": "che-s1-chem101", "code": "CHEM 101", "name": "General Chemistry I", "credits": 3, "type": "fixed" },
         { "id": "che-s1-cmpe150", "code": "CMPE 150", "name": "Intro. to Comp.", "credits": 3, "type": "fixed" },
         { "id": "che-s1-ec101", "code": "EC 101", "name": "Princ. of Microecon.", "credits": 3, "type": "fixed" },
-        { "id": "che-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" }
+        { "id": "che-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" },
+        { "id": "che-s1-ohs101", "code": "OHS 101", "name": "Occupational Health and Safety", "credits": 2, "type": "fixed" }
       ],
       [
-        { "id": "che-s2-chem104", "code": "CHEM 104", "name": "General Chemistry II", "credits": 3, "type": "fixed" },
+        { "id": "che-s2-chem102", "code": "CHEM 102", "name": "General Chemistry II", "credits": 3, "type": "fixed" },
+        { "id": "che-s2-chem106", "code": "CHEM 106", "name": "General Chemistry Laboratory", "credits": 2, "type": "fixed" },
         { "id": "che-s2-ec102", "code": "EC 102", "name": "Princ. of Macroecon.", "credits": 3, "type": "fixed" },
         { "id": "che-s2-math102", "code": "MATH 102", "name": "Calculus II", "credits": 4, "type": "fixed" },
         { "id": "che-s2-phys121", "code": "PHYS 121", "name": "Int. to Mech. & Thermo.", "credits": 4, "type": "fixed" },
@@ -1484,17 +1483,17 @@
       [
         { "id": "mbg-s1-bio101", "code": "BIO 101", "name": "Cellular and Molecular Bio. I", "credits": 3, "type": "fixed" },
         { "id": "mbg-s1-bio111", "code": "BIO 111", "name": "Prelude to Molecular Biology", "credits": 1, "type": "fixed" },
-        { "id": "mbg-s1-chem103", "code": "CHEM 103", "name": "General Chemistry I", "credits": 3, "type": "fixed" },
-        { "id": "mbg-s1-chem109", "code": "CHEM 109", "name": "General Chemistry Lab", "credits": 1, "type": "fixed" },
+        { "id": "mbg-s1-chem101", "code": "CHEM 101", "name": "General Chemistry I", "credits": 3, "type": "fixed" },
         { "id": "mbg-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" },
         { "id": "mbg-s1-phys101", "code": "PHYS 101", "name": "Physics I", "credits": 4, "type": "fixed" }
       ],
       [
         { "id": "mbg-s2-bio102", "code": "BIO 102", "name": "Cellular and Molecular Bio. II", "credits": 3, "type": "fixed" },
         { "id": "mbg-s2-bio106", "code": "BIO 106", "name": "Cell Biology Lab", "credits": 2, "type": "fixed" },
-        { "id": "mbg-s2-chem104", "code": "CHEM 104", "name": "General Chemistry II", "credits": 3, "type": "fixed" },
+        { "id": "mbg-s2-chem102", "code": "CHEM 102", "name": "General Chemistry II", "credits": 3, "type": "fixed" },
+        { "id": "mbg-s2-chem106", "code": "CHEM 106", "name": "General Chemistry Laboratory", "credits": 2, "type": "fixed" },
         { "id": "mbg-s2-math102", "code": "MATH 102", "name": "Calculus II", "credits": 4, "type": "fixed" },
-        { "id": "mbg-s2-phys130", "code": "PHYS 130", "name": "Thermodyn, Waves, Opt & Mod Phy.", "credits": 4, "type": "fixed" },
+        { "id": "mbg-s2-phys102", "code": "PHYS 102", "name": "Physics II", "credits": 4, "type": "fixed" },
         { "id": "mbg-s2-hss", "code": "HSS Elective", "name": "HSS Elective", "credits": 3, "type": "customInput" }
       ],
       [
@@ -1549,63 +1548,65 @@
     ],
     "bote": [
       [
-        { "id": "bote-s1-ae111", "code": "AE 111/HSS", "name": "Critical Skills in English I / HSS", "credits": 3, "type": "customInput" },
+        { "id": "bote-s1-elective", "code": "AE 111/HSS", "name": "Advanced English / HSS Elective", "credits": 3, "type": "customInput" },
         { "id": "bote-s1-cet101", "code": "CET 101", "name": "Introduction to Educational Technology", "credits": 4, "type": "fixed" },
+        { "id": "bote-s1-cet111", "code": "CET 111", "name": "Orientation to Educational Technology", "credits": 1, "type": "fixed" },
         { "id": "bote-s1-ed101", "code": "ED 101", "name": "Introduction to Education", "credits": 3, "type": "fixed" },
         { "id": "bote-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" },
         { "id": "bote-s1-phys101", "code": "PHYS 101", "name": "Physics I", "credits": 4, "type": "fixed" }
       ],
       [
-        { "id": "bote-s2-ae112", "code": "AE 112/HSS", "name": "Critical Skills in English II / HSS", "credits": 3, "type": "customInput" },
-        { "id": "bote-s2-cet102", "code": "CET 102", "name": "Information Systems in Education", "credits": 4, "type": "fixed" },
+        { "id": "bote-s2-elective", "code": "AE 112/HSS", "name": "Advanced English / HSS Elective", "credits": 3, "type": "customInput" },
+        { "id": "bote-s2-cet102", "code": "CET 102", "name": "Information Systems in Education and Information Design", "credits": 4, "type": "fixed" },
         { "id": "bote-s2-cmpe150", "code": "CMPE 150", "name": "Introduction to Computing", "credits": 3, "type": "fixed" },
-        { "id": "bote-s2-math201", "code": "MATH 201", "name": "Matrix Theory", "credits": 4, "type": "fixed" },
-        { "id": "bote-s2-phys130", "code": "PHYS 130", "name": "Thermodynamics, Waves, Optics", "credits": 4, "type": "fixed" }
+        { "id": "bote-s2-math201", "code": "MATH 201", "name": "Matrix Theory / Calculus II", "credits": 4, "type": "select", "options": ["MATH 201", "MATH 102"] },
+        { "id": "bote-s2-phys102", "code": "PHYS 102", "name": "Physics II", "credits": 4, "type": "fixed" }
       ],
       [
         { "id": "bote-s3-cet215", "code": "CET 215", "name": "Education and Technology", "credits": 3, "type": "fixed" },
-        { "id": "bote-s3-cmpe210", "code": "CMPE 210", "name": "Fund. of Object Oriented Prog.", "credits": 4, "type": "fixed" },
+        { "id": "bote-s3-chem101", "code": "CHEM 101", "name": "General Chemistry I", "credits": 3, "type": "fixed" },
+        { "id": "bote-s3-cmpe210", "code": "CMPE 210", "name": "Fundamentals of Object Oriented Programming", "credits": 4, "type": "fixed" },
         { "id": "bote-s3-ed211", "code": "ED 211", "name": "Educational Psychology", "credits": 3, "type": "fixed" },
-        { "id": "bote-s3-ed221", "code": "ED 221", "name": "Fund. of Guidance and Counseling", "credits": 3, "type": "fixed" },
         { "id": "bote-s3-phys201", "code": "PHYS 201", "name": "Physics III", "credits": 4, "type": "fixed" },
         { "id": "bote-s3-tk221", "code": "TK 221", "name": "Turkish I", "credits": 2, "type": "fixed" }
       ],
       [
         { "id": "bote-s4-cet224", "code": "CET 224", "name": "Visualization in Education", "credits": 3, "type": "fixed" },
-        { "id": "bote-s4-cet282", "code": "CET 282", "name": "Principles and Methods in Instruction", "credits": 3, "type": "fixed" },
-        { "id": "bote-s4-chem103", "code": "CHEM 103", "name": "General Chemistry I", "credits": 3, "type": "fixed" },
-        { "id": "bote-s4-chem109", "code": "CHEM 109", "name": "General Chemistry Lab", "credits": 1, "type": "fixed" },
+        { "id": "bote-s4-cet282", "code": "CET 282", "name": "Principles and Methods of Instruction in CEIT", "credits": 3, "type": "fixed" },
+        { "id": "bote-s4-chem102", "code": "CHEM 102", "name": "General Chemistry II", "credits": 3, "type": "fixed" },
+        { "id": "bote-s4-chem106", "code": "CHEM 106", "name": "General Chemistry Lab", "credits": 2, "type": "fixed" },
         { "id": "bote-s4-tk222", "code": "TK 222", "name": "Turkish II", "credits": 2, "type": "fixed" },
-        { "id": "bote-s4-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+        { "id": "bote-s4-elective", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
       ],
       [
-        { "id": "bote-s5-cet301", "code": "CET 301", "name": "Visual Programming Platforms", "credits": 3, "type": "fixed" },
-        { "id": "bote-s5-cet321", "code": "CET 321", "name": "Intro. to Database Management", "credits": 3, "type": "fixed" },
+        { "id": "bote-s5-cet301", "code": "CET 301", "name": "Visual Programming Platforms in Education", "credits": 3, "type": "fixed" },
+        { "id": "bote-s5-cet321", "code": "CET 321", "name": "Introduction to Database Management Systems", "credits": 3, "type": "fixed" },
         { "id": "bote-s5-cet341", "code": "CET 341", "name": "Instructional Design", "credits": 3, "type": "fixed" },
-        { "id": "bote-s5-sced370", "code": "SCED 370", "name": "Measurement and Assessment", "credits": 3, "type": "fixed" },
-        { "id": "bote-s5-htr311", "code": "HTR 311", "name": "Hist. Turk. Rep. I", "credits": 2, "type": "fixed" },
-        { "id": "bote-s5-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+        { "id": "bote-s5-ed221", "code": "ED 221", "name": "Fundamentals of Guidance and Counseling", "credits": 3, "type": "fixed" },
+        { "id": "bote-s5-htr311", "code": "HTR 311", "name": "History of the Turkish Republic I", "credits": 2, "type": "fixed" },
+        { "id": "bote-s5-sced370", "code": "SCED 370", "name": "Assessment and Evaluation of Learning in Science and Mathematics", "credits": 3, "type": "fixed" }
       ],
       [
-        { "id": "bote-s6-cet314", "code": "CET 314", "name": "Computer Networks and Comm.", "credits": 3, "type": "fixed" },
+        { "id": "bote-s6-cet314", "code": "CET 314", "name": "Computer Networks and Communication", "credits": 3, "type": "fixed" },
         { "id": "bote-s6-cet322", "code": "CET 322", "name": "Programming for the Internet", "credits": 4, "type": "fixed" },
-        { "id": "bote-s6-cet372", "code": "CET 372", "name": "Design and Dev. of Multimedia", "credits": 3, "type": "fixed" },
-        { "id": "bote-s6-htr312", "code": "HTR 312", "name": "Hist. Turk. Rep. II", "credits": 2, "type": "fixed" },
-        { "id": "bote-s6-hss", "code": "HSS Elective", "name": "HSS Elective", "credits": 3, "type": "customInput" }
+        { "id": "bote-s6-cet372", "code": "CET 372", "name": "Design and Development of Multimedia", "credits": 3, "type": "fixed" },
+        { "id": "bote-s6-htr312", "code": "HTR 312", "name": "History of the Turkish Republic II", "credits": 2, "type": "fixed" },
+        { "id": "bote-s6-elective", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
       ],
       [
-        { "id": "bote-s7-cet401", "code": "CET 401", "name": "Research Methods in Ed. Tech.", "credits": 3, "type": "fixed" },
+        { "id": "bote-s7-cet401", "code": "CET 401", "name": "Research Methods in Educational Technology", "credits": 3, "type": "fixed" },
         { "id": "bote-s7-cet431", "code": "CET 431", "name": "Project Development and Management", "credits": 3, "type": "fixed" },
         { "id": "bote-s7-cet441", "code": "CET 441", "name": "Principles of Distance Education", "credits": 3, "type": "fixed" },
-        { "id": "bote-s7-cet451", "code": "CET 451", "name": "School Experience", "credits": 4, "type": "fixed" },
-        { "id": "bote-s7-ed401", "code": "ED 401", "name": "Classroom Management", "credits": 3, "type": "fixed" }
+        { "id": "bote-s7-cet451", "code": "CET 451", "name": "Teaching Practice I", "credits": 4, "type": "fixed" },
+        { "id": "bote-s7-ed401", "code": "ED 401", "name": "Classroom Management", "credits": 3, "type": "fixed" },
+        { "id": "bote-s7-elective", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 2, "type": "customInput" }
       ],
       [
-        { "id": "bote-s8-cet444", "code": "CET 444", "name": "Community Service in Ed. Tech.", "credits": 3, "type": "fixed" },
-        { "id": "bote-s8-cet462", "code": "CET 462", "name": "Practice Teaching", "credits": 4, "type": "fixed" },
-        { "id": "bote-s8-cet472", "code": "CET 472", "name": "Courseware Development", "credits": 3, "type": "fixed" },
-        { "id": "bote-s8-sci", "code": "Science", "name": "Science Elective", "credits": 3, "type": "customInput" },
-        { "id": "bote-s8-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+        { "id": "bote-s8-cet444", "code": "CET 444", "name": "Community Service in Educational Technology", "credits": 2, "type": "fixed" },
+        { "id": "bote-s8-cet462", "code": "CET 462", "name": "Teaching Practice II", "credits": 4, "type": "fixed" },
+        { "id": "bote-s8-cet472", "code": "CET 472", "name": "Courseware Development: Design, Development and Evaluation", "credits": 4, "type": "fixed" },
+        { "id": "bote-s8-elective", "code": "HSS Elective", "name": "HSS Elective", "credits": 3, "type": "customInput" },
+        { "id": "bote-s8-elective2", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
       ]
     ],
     "ed": [
@@ -1734,7 +1735,455 @@
         { "id": "temel-s8-dept", "code": "Dept. Elective", "name": "Departmental Elective", "credits": 3, "type": "customInput" }
       ]
     ]
-
-   
+  },
+  "mufredatSurumleri": {
+    "ybs": [
+      { "id": "2024", "baslik": "Güz 2024 ve sonrası", "girisBaslangic": 2024, "kaynak": "https://mis.bogazici.edu.tr/en/pages/mis-curriculum/13979", "not": "Güz 2026 itibarıyla bazı ortak dersler AD koduyla açılıyor (ör. MIS 113 → AD 220). Daha önce eski koduyla aldığın ders aynı satırda sayılır." },
+      {
+        "id": "2023",
+        "baslik": "Güz 2023 – Bahar 2024",
+        "girisBaslangic": 2023,
+        "girisBitis": 2023,
+        "kaynak": "https://mis.bogazici.edu.tr/en/pages/mis-curriculum/13979",
+        "donemler": [
+          [
+            { "id": "ybs-s1-ec101", "code": "EC 101", "name": "Principles of Microeconomics", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s1-mis113", "code": "MIS 113", "name": "Management and Organization", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s1-mis125", "code": "MIS 125", "name": "Introduction to Information Systems and Technology", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s1-mis131", "code": "MIS 131", "name": "Introduction to Programming and Algorithms", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s1-elective", "code": "UNRE", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "ybs-s2-ec102", "code": "EC 102", "name": "Principles of Macroeconomics", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s2-mis116", "code": "MIS 116", "name": "Principles of Marketing", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s2-mis132", "code": "MIS 132", "name": "Object Oriented Programming", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s2-mis134", "code": "MIS 134", "name": "Introduction to Database", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s2-math201", "code": "MATH 201", "name": "Matrix Theory", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s2-elective", "code": "UNRE", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "ybs-s3-mis211", "code": "MIS 211", "name": "Financial Accounting", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s3-mis213", "code": "MIS 213", "name": "Statistics", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s3-mis233", "code": "MIS 233", "name": "Web-Based Application Programming", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s3-mis251", "code": "MIS 251", "name": "Information Technology Infrastructures", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s3-elective", "code": "HSSE", "name": "Humanities and Soc. Sc. Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s3-tk221", "code": "TK 221", "name": "Turkish for Native Speakers I", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "ybs-s4-mis212", "code": "MIS 212", "name": "Managerial Accounting", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s4-mis224", "code": "MIS 224", "name": "Research Methodology", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s4-mis228", "code": "MIS 228", "name": "Managerial Communication", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s4-mis252", "code": "MIS 252", "name": "Business Data Communication", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s4-elective", "code": "HSSE", "name": "Humanities and Soc. Sc. Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s4-tk222", "code": "TK 222", "name": "Turkish for Native Speakers II", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "ybs-s5-mis321", "code": "MIS 321", "name": "System Analysis and Design", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s5-mis331", "code": "MIS 331", "name": "Data Mining", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s5-mis335", "code": "MIS 335", "name": "Database Systems", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s5-mis353", "code": "MIS 353", "name": "Cyber Law", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s5-elective", "code": "COME", "name": "Complementary Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s5-htr311", "code": "HTR 311", "name": "History of the Turkish Republic I", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "ybs-s6-mis316", "code": "MIS 316", "name": "Finance", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s6-mis326", "code": "MIS 326", "name": "Object Oriented Modelling", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s6-mis336", "code": "MIS 336", "name": "Business Application Development", "credits": 2, "type": "fixed" },
+            { "id": "ybs-s6-mis344", "code": "MIS 344", "name": "Quantitative Methods for Decision Making", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s6-mis346", "code": "MIS 346", "name": "Enterprise Information Systems", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s6-htr312", "code": "HTR 312", "name": "History of the Turkish Republic II", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "ybs-s7-mis433", "code": "MIS 433", "name": "Information Systems Project Management", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s7-mis441", "code": "MIS 441", "name": "Customer Relationship Management", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s7-mis463", "code": "MIS 463", "name": "Decision Support Systems for Business", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s7-mis481", "code": "MIS 481", "name": "Senior Seminars in MIS", "credits": 1, "type": "fixed" },
+            { "id": "ybs-s7-elective", "code": "DPTE / COME", "name": "Departmental / Complementary Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s7-elective2", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "ybs-s8-mis400", "code": "MIS 400", "name": "Internship", "credits": 0, "type": "fixed" },
+            { "id": "ybs-s8-mis422", "code": "MIS 422", "name": "E-Business Management", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s8-mis432", "code": "MIS 432", "name": "Supply Chain Management", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s8-mis492", "code": "MIS 492", "name": "Project", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s8-elective", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s8-elective2", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" }
+          ]
+        ]
+      },
+      {
+        "id": "2013",
+        "baslik": "Güz 2013 – Bahar 2023",
+        "girisBaslangic": 2013,
+        "girisBitis": 2022,
+        "kaynak": "https://mediastore.cc.bogazici.edu.tr/web/userfiles/files/program-2013-2014(1).pdf",
+        "donemler": [
+          [
+            { "id": "ybs-s1-mis111", "code": "MIS 111", "name": "Economics I", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s1-mis113", "code": "MIS 113", "name": "Management and Organization", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s1-mis125", "code": "MIS 125", "name": "Introduction to Information Systems and Technology", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s1-mis131", "code": "MIS 131", "name": "Introduction to Programming and Algorithms", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s1-mis143", "code": "MIS 143", "name": "Business Mathematics I", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s1-elective", "code": "UNRE", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "ybs-s2-mis112", "code": "MIS 112", "name": "Economics II", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s2-mis116", "code": "MIS 116", "name": "Principles of Marketing", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s2-mis132", "code": "MIS 132", "name": "Object Oriented Programming", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s2-mis134", "code": "MIS 134", "name": "Introduction to Database", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s2-mis144", "code": "MIS 144", "name": "Business Mathematics II", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s2-elective", "code": "UNRE", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "ybs-s3-mis211", "code": "MIS 211", "name": "Financial Accounting", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s3-mis213", "code": "MIS 213", "name": "Statistics", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s3-mis233", "code": "MIS 233", "name": "Web-Based Application Programming", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s3-mis251", "code": "MIS 251", "name": "Computer Hardware and System Software", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s3-elective", "code": "HSSE", "name": "Humanities and Soc. Sc. Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s3-tk221", "code": "TK 221", "name": "Turkish", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "ybs-s4-mis212", "code": "MIS 212", "name": "Managerial Accounting", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s4-mis224", "code": "MIS 224", "name": "Research Methodology", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s4-mis228", "code": "MIS 228", "name": "Managerial Communication", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s4-mis252", "code": "MIS 252", "name": "Business Data Communication", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s4-elective", "code": "HSSE", "name": "Humanities and Soc. Sc. Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s4-tk222", "code": "TK 222", "name": "Turkish", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "ybs-s5-mis321", "code": "MIS 321", "name": "System Analysis and Design", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s5-mis331", "code": "MIS 331", "name": "Data Mining", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s5-mis335", "code": "MIS 335", "name": "Database Systems", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s5-mis353", "code": "MIS 353", "name": "Cyber Law", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s5-elective", "code": "COME", "name": "Complementary Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s5-htr311", "code": "HTR 311", "name": "Ata. Pr. & Hist. of Turkish Rev.", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "ybs-s6-mis316", "code": "MIS 316", "name": "Finance", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s6-mis326", "code": "MIS 326", "name": "Object Oriented Modelling", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s6-mis336", "code": "MIS 336", "name": "Business Application Development", "credits": 2, "type": "fixed" },
+            { "id": "ybs-s6-mis344", "code": "MIS 344", "name": "Quantitative Methods for Decision Making", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s6-mis346", "code": "MIS 346", "name": "Enterprise Information Systems", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s6-htr312", "code": "HTR 312", "name": "Ata. Pr. & Hist. of Turkish Rev.", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "ybs-s7-mis433", "code": "MIS 433", "name": "Information Systems Project Management", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s7-mis441", "code": "MIS 441", "name": "Customer Relationship Management", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s7-mis463", "code": "MIS 463", "name": "Decision Support Systems for Business", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s7-mis481", "code": "MIS 481", "name": "Senior Seminars in MIS", "credits": 1, "type": "fixed" },
+            { "id": "ybs-s7-elective", "code": "DPTE / COME", "name": "Departmental / Complementary Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s7-elective2", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "ybs-s8-mis422", "code": "MIS 422", "name": "E-Business Management", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s8-mis432", "code": "MIS 432", "name": "Supply Chain Management", "credits": 3, "type": "fixed" },
+            { "id": "ybs-s8-mis492", "code": "MIS 492", "name": "Project", "credits": 4, "type": "fixed" },
+            { "id": "ybs-s8-elective", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" },
+            { "id": "ybs-s8-elective2", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" }
+          ]
+        ]
+      }
+    ],
+    "intt": [
+      { "id": "2021", "baslik": "Güz 2021 ve sonrası", "girisBaslangic": 2021, "kaynak": "https://intt.bogazici.edu.tr/tr/pages/ders-programi/14754", "not": "Güz 2026 itibarıyla bazı ortak dersler AD/MIS koduyla açılıyor (ör. INTT 132 → AD 220). Daha önce eski koduyla aldığın ders aynı satırda sayılır." },
+      {
+        "id": "2013",
+        "baslik": "Güz 2021 öncesi",
+        "girisBitis": 2020,
+        "kaynak": "https://mediastore.cc.bogazici.edu.tr/web/userfiles/files/4_yillik_program_eski.pdf",
+        "donemler": [
+          [
+            { "id": "intt-s1-intt111", "code": "INTT 111", "name": "Economics I", "credits": 3, "type": "fixed" },
+            { "id": "intt-s1-intt121", "code": "INTT 121", "name": "Business Mathematics I", "credits": 3, "type": "fixed" },
+            { "id": "intt-s1-intt125", "code": "INTT 125", "name": "Information Systems for Trade", "credits": 3, "type": "fixed" },
+            { "id": "intt-s1-intt191", "code": "INTT 191", "name": "Commercial Communications", "credits": 3, "type": "fixed" },
+            { "id": "intt-s1-elective", "code": "HSSE", "name": "Humanities and Social Sciences Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s1-elective2", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "intt-s2-intt112", "code": "INTT 112", "name": "Economics II", "credits": 3, "type": "fixed" },
+            { "id": "intt-s2-intt122", "code": "INTT 122", "name": "Business Mathematics II", "credits": 3, "type": "fixed" },
+            { "id": "intt-s2-intt132", "code": "INTT 132", "name": "Management and Organizations", "credits": 3, "type": "fixed" },
+            { "id": "intt-s2-intt142", "code": "INTT 142", "name": "Legal Environment of Business", "credits": 3, "type": "fixed" },
+            { "id": "intt-s2-elective", "code": "HSSE", "name": "Humanities and Social Sciences Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s2-elective2", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "intt-s3-intt203", "code": "INTT 203", "name": "Financial Accounting", "credits": 3, "type": "fixed" },
+            { "id": "intt-s3-intt211", "code": "INTT 211", "name": "International Trade", "credits": 3, "type": "fixed" },
+            { "id": "intt-s3-intt227", "code": "INTT 227", "name": "Applied Statistics I", "credits": 3, "type": "fixed" },
+            { "id": "intt-s3-intt241", "code": "INTT 241", "name": "International Economic Law", "credits": 3, "type": "fixed" },
+            { "id": "intt-s3-intt253", "code": "INTT 253", "name": "Export Import Management", "credits": 3, "type": "fixed" },
+            { "id": "intt-s3-elective", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s3-tk221", "code": "TK 221", "name": "Turkish", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "intt-s4-intt204", "code": "INTT 204", "name": "Managerial Accounting", "credits": 3, "type": "fixed" },
+            { "id": "intt-s4-intt212", "code": "INTT 212", "name": "Exchange Rate Regimes and Trade", "credits": 3, "type": "fixed" },
+            { "id": "intt-s4-intt228", "code": "INTT 228", "name": "Applied Statistics II", "credits": 3, "type": "fixed" },
+            { "id": "intt-s4-intt252", "code": "INTT 252", "name": "Principles of Marketing", "credits": 3, "type": "fixed" },
+            { "id": "intt-s4-intt276", "code": "INTT 276", "name": "Risk and Insurance", "credits": 3, "type": "fixed" },
+            { "id": "intt-s4-elective", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s4-tk222", "code": "TK 222", "name": "Turkish", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "intt-s5-intt321", "code": "INTT 321", "name": "Quantitative Analysis and Applications", "credits": 3, "type": "fixed" },
+            { "id": "intt-s5-intt331", "code": "INTT 331", "name": "Management of Human Resources", "credits": 3, "type": "fixed" },
+            { "id": "intt-s5-intt341", "code": "INTT 341", "name": "International and EU Commercial Law", "credits": 3, "type": "fixed" },
+            { "id": "intt-s5-intt358", "code": "INTT 358", "name": "Services Marketing", "credits": 3, "type": "fixed" },
+            { "id": "intt-s5-intt377", "code": "INTT 377", "name": "Introduction to Finance", "credits": 3, "type": "fixed" },
+            { "id": "intt-s5-elective", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s5-htr311", "code": "HTR 311", "name": "Ata. Pr. & Hist. of Turkish Rev.", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "intt-s6-intt322", "code": "INTT 322", "name": "Operations Analysis and Planning", "credits": 3, "type": "fixed" },
+            { "id": "intt-s6-intt323", "code": "INTT 323", "name": "Research Methodology", "credits": 3, "type": "fixed" },
+            { "id": "intt-s6-intt356", "code": "INTT 356", "name": "International Transportation and Logistics", "credits": 3, "type": "fixed" },
+            { "id": "intt-s6-intt362", "code": "INTT 362", "name": "Economic Integration and the European Union", "credits": 3, "type": "fixed" },
+            { "id": "intt-s6-intt378", "code": "INTT 378", "name": "Trade Financing", "credits": 3, "type": "fixed" },
+            { "id": "intt-s6-elective", "code": "Foreign Lang.", "name": "Foreign Language Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s6-htr312", "code": "HTR 312", "name": "Ata. Pr. & Hist. of Turkish Rev.", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "intt-s7-intt433", "code": "INTT 433", "name": "Business Ethics", "credits": 3, "type": "fixed" },
+            { "id": "intt-s7-intt459", "code": "INTT 459", "name": "International Marketing", "credits": 3, "type": "fixed" },
+            { "id": "intt-s7-intt463", "code": "INTT 463", "name": "International Relations", "credits": 3, "type": "fixed" },
+            { "id": "intt-s7-intt465", "code": "INTT 465", "name": "Electronic Commerce", "credits": 3, "type": "fixed" },
+            { "id": "intt-s7-elective", "code": "COME", "name": "Complementary Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s7-elective2", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "intt-s8-intt434", "code": "INTT 434", "name": "Business Development and Entrepreneurship", "credits": 3, "type": "fixed" },
+            { "id": "intt-s8-intt452", "code": "INTT 452", "name": "International Sales and Negotiations", "credits": 3, "type": "fixed" },
+            { "id": "intt-s8-intt474", "code": "INTT 474", "name": "International Financial System and Institutions", "credits": 3, "type": "fixed" },
+            { "id": "intt-s8-elective", "code": "UNRE", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s8-elective2", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" },
+            { "id": "intt-s8-elective3", "code": "DPTE", "name": "Departmental Elective", "credits": 3, "type": "customInput" }
+          ]
+        ]
+      }
+    ],
+    "che": [
+      { "id": "2023", "baslik": "Güz 2023 ve sonrası", "girisBaslangic": 2023, "kaynak": "https://che.bogazici.edu.tr/tr/pages/ders-programi/2773", "not": "Bölüm sayfası geçiş yılını yazmıyor; yeni ilk yıl kimya dersleri (CHEM 101/102/106) Güz 2023’te açılmaya başladığı için 2023 esas alındı." },
+      {
+        "id": "eski",
+        "baslik": "Güz 2023 öncesi (CHEM 103/104/109)",
+        "girisBitis": 2022,
+        "donemler": [
+          [
+            { "id": "che-s1-che110", "code": "ChE 110", "name": "Intro. Chem & Biosystems Eng.", "credits": 3, "type": "fixed" },
+            { "id": "che-s1-chem103", "code": "CHEM 103", "name": "General Chemistry I", "credits": 3, "type": "fixed", "equivalents": ["CHEM 101"] },
+            { "id": "che-s1-chem109", "code": "CHEM 109", "name": "Gen.Chem.Lab.", "credits": 1, "type": "fixed", "equivalents": ["CHEM 106"] },
+            { "id": "che-s1-cmpe150", "code": "CMPE 150", "name": "Intro. to Comp.", "credits": 3, "type": "fixed" },
+            { "id": "che-s1-ec101", "code": "EC 101", "name": "Princ. of Microecon.", "credits": 3, "type": "fixed" },
+            { "id": "che-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" }
+          ],
+          [
+            { "id": "che-s2-chem104", "code": "CHEM 104", "name": "General Chemistry II", "credits": 3, "type": "fixed", "equivalents": ["CHEM 102"] },
+            { "id": "che-s2-ec102", "code": "EC 102", "name": "Princ. of Macroecon.", "credits": 3, "type": "fixed" },
+            { "id": "che-s2-math102", "code": "MATH 102", "name": "Calculus II", "credits": 4, "type": "fixed" },
+            { "id": "che-s2-phys121", "code": "PHYS 121", "name": "Int. to Mech. & Thermo.", "credits": 4, "type": "fixed" },
+            { "id": "che-s2-hss", "code": "HSS Elective", "name": "Hum. Soc. Sci. Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "che-s3-che201", "code": "ChE 201", "name": "Physico Chem. Sys. I", "credits": 3, "type": "fixed" },
+            { "id": "che-s3-che203", "code": "ChE 203", "name": "Physico Chem. Sys. Lab.", "credits": 1, "type": "fixed" },
+            { "id": "che-s3-che211", "code": "ChE 211", "name": "Mass and Energy Balances", "credits": 4, "type": "fixed" },
+            { "id": "che-s3-chem241", "code": "CHEM 241", "name": "Organic Chem. for. Eng.", "credits": 4, "type": "fixed" },
+            { "id": "che-s3-math201", "code": "MATH 201", "name": "Matrix Theory", "credits": 4, "type": "fixed" },
+            { "id": "che-s3-phys201", "code": "PHYS 201", "name": "Physics III", "credits": 4, "type": "fixed" },
+            { "id": "che-s3-tk221", "code": "TK 221", "name": "Turkish I", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "che-s4-che202", "code": "ChE 202", "name": "Physico Chem.Sys.II", "credits": 3, "type": "fixed" },
+            { "id": "che-s4-che222", "code": "ChE 222", "name": "Intro. to Biosystems", "credits": 3, "type": "fixed" },
+            { "id": "che-s4-che232", "code": "ChE 232", "name": "Fluid Mechanics", "credits": 3, "type": "fixed" },
+            { "id": "che-s4-math202", "code": "MATH 202", "name": "Differential Eq.", "credits": 4, "type": "fixed" },
+            { "id": "che-s4-me210", "code": "ME 210", "name": "Material Science", "credits": 3, "type": "fixed" },
+            { "id": "che-s4-tk222", "code": "TK 222", "name": "Turkish II", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "che-s5-che321", "code": "ChE 321", "name": "Chem. Eng.Thermodyn.", "credits": 4, "type": "fixed" },
+            { "id": "che-s5-che333", "code": "ChE 333", "name": "Heat Transfer", "credits": 3, "type": "fixed" },
+            { "id": "che-s5-che353", "code": "ChE 353", "name": "Chem.and Biochem. Processes", "credits": 3, "type": "fixed" },
+            { "id": "che-s5-che383", "code": "ChE 383", "name": "Prob. Stat.in Chem. Eng.App.", "credits": 3, "type": "fixed" },
+            { "id": "che-s5-htr311", "code": "HTR 311", "name": "Hist. Of.Turkish Republic I", "credits": 2, "type": "fixed" },
+            { "id": "che-s5-cc", "code": "CC Elective", "name": "Complementary Course", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "che-s6-che302", "code": "ChE 302", "name": "Chem. Eng. Lab.", "credits": 3, "type": "fixed" },
+            { "id": "che-s6-che334", "code": "ChE 334", "name": "Mass Trans.Operations", "credits": 4, "type": "fixed" },
+            { "id": "che-s6-che342", "code": "ChE 342", "name": "Reac.Kin.and Reac.Design", "credits": 4, "type": "fixed" },
+            { "id": "che-s6-che386", "code": "ChE 386", "name": "Modeling and Optimization", "credits": 3, "type": "fixed" },
+            { "id": "che-s6-htr312", "code": "HTR 312", "name": "Hist.of Turkish Republic II", "credits": 2, "type": "fixed" },
+            { "id": "che-s6-hss", "code": "HSS Elective", "name": "Hum/Soc. Sc. Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "che-s7-che401", "code": "ChE 401", "name": "Chem. Eng. and Biotechnology Lab.", "credits": 3, "type": "fixed" },
+            { "id": "che-s7-che433", "code": "ChE 433", "name": "Des.of. Chem. Proc. Units", "credits": 3, "type": "fixed" },
+            { "id": "che-s7-che475", "code": "ChE 475", "name": "Proc.Dyn. And Control", "credits": 3, "type": "fixed" },
+            { "id": "che-s7-dept1", "code": "ChE Elective", "name": "Departmental Elective", "credits": 3, "type": "customInput" },
+            { "id": "che-s7-dept2", "code": "ChE Elective", "name": "Departmental Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "che-s8-che462", "code": "ChE 462", "name": "Plant Design and Economıcs", "credits": 3, "type": "fixed" },
+            { "id": "che-s8-che492", "code": "ChE 492", "name": "Project", "credits": 4, "type": "fixed" },
+            { "id": "che-s8-dept", "code": "ChE Elective", "name": "Departmental Elective", "credits": 3, "type": "customInput" },
+            { "id": "che-s8-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" },
+            { "id": "che-s8-cc", "code": "CC Elective", "name": "Complementary Course", "credits": 3, "type": "customInput" },
+            { "id": "che-s8-che400", "code": "ChE 400", "name": "Engineering Internship", "credits": 0, "type": "fixed" }
+          ]
+        ],
+        "not": "CHEM 101/102/106 bu programdaki CHEM 103/104/109 yerine sayılır."
+      }
+    ],
+    "mbg": [
+      { "id": "2023", "baslik": "Güz 2023 ve sonrası", "girisBaslangic": 2023, "kaynak": "https://mbg.bogazici.edu.tr/tr/programs/mbg-lisansdersler/7", "not": "Bölüm sayfası geçiş yılını yazmıyor; CHEM 101/102/106 Güz 2023’te açılmaya başladığı için 2023 esas alındı." },
+      {
+        "id": "eski",
+        "baslik": "Güz 2023 öncesi (CHEM 103/104/109)",
+        "girisBitis": 2022,
+        "donemler": [
+          [
+            { "id": "mbg-s1-bio101", "code": "BIO 101", "name": "Cellular and Molecular Bio. I", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s1-bio111", "code": "BIO 111", "name": "Prelude to Molecular Biology", "credits": 1, "type": "fixed" },
+            { "id": "mbg-s1-chem103", "code": "CHEM 103", "name": "General Chemistry I", "credits": 3, "type": "fixed", "equivalents": ["CHEM 101"] },
+            { "id": "mbg-s1-chem109", "code": "CHEM 109", "name": "General Chemistry Lab", "credits": 1, "type": "fixed", "equivalents": ["CHEM 106"] },
+            { "id": "mbg-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s1-phys101", "code": "PHYS 101", "name": "Physics I", "credits": 4, "type": "fixed" }
+          ],
+          [
+            { "id": "mbg-s2-bio102", "code": "BIO 102", "name": "Cellular and Molecular Bio. II", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s2-bio106", "code": "BIO 106", "name": "Cell Biology Lab", "credits": 2, "type": "fixed" },
+            { "id": "mbg-s2-chem104", "code": "CHEM 104", "name": "General Chemistry II", "credits": 3, "type": "fixed", "equivalents": ["CHEM 102"] },
+            { "id": "mbg-s2-math102", "code": "MATH 102", "name": "Calculus II", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s2-phys130", "code": "PHYS 130", "name": "Thermodyn, Waves, Opt & Mod Phy.", "credits": 4, "type": "fixed", "equivalents": ["PHYS 102"] },
+            { "id": "mbg-s2-hss", "code": "HSS Elective", "name": "HSS Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "mbg-s3-bio201", "code": "BIO 201", "name": "Evolution and Biodiversity", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s3-stat", "code": "BIO/MATH", "name": "Biostatistics / Statistics", "credits": 3, "type": "select", "options": ["BIO 203", "MATH 344"] },
+            { "id": "mbg-s3-chem203", "code": "CHEM 203", "name": "Organic Chemistry Lab I", "credits": 1, "type": "fixed" },
+            { "id": "mbg-s3-chem221", "code": "CHEM 221", "name": "Survey of Organic Chemistry", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s3-phys201", "code": "PHYS 201", "name": "Physics III", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s3-hist", "code": "HIST/HUM", "name": "History / Humanities Elective", "credits": 3, "type": "select", "options": ["HIST 105", "HUM 101"] },
+            { "id": "mbg-s3-tk221", "code": "TK 221", "name": "Turkish I", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "mbg-s4-bio252", "code": "BIO 252", "name": "Genetics", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s4-bio254", "code": "BIO 254", "name": "Genetics Lab.", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s4-math201", "code": "MATH 201", "name": "Matrix Theory", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s4-cmpe", "code": "CMPE Elective", "name": "Computer Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s4-hist", "code": "HIST/HUM", "name": "History / Humanities Elective", "credits": 3, "type": "select", "options": ["HIST 106", "HUM 102"] },
+            { "id": "mbg-s4-tk222", "code": "TK 222", "name": "Turkish II", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "mbg-s5-bio301", "code": "BIO 301", "name": "Biochemistry I", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s5-bio331", "code": "BIO 331", "name": "Tech. in Biological Research", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s5-bio333", "code": "BIO 333", "name": "Biochemistry Lab", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s5-bio353", "code": "BIO 353", "name": "Molecular Genetics", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s5-bio355", "code": "BIO 355", "name": "Molecular Biology Lab.", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s5-htr311", "code": "HTR 311", "name": "Hist. of Turk. Rev. I", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "mbg-s6-bio302", "code": "BIO 302", "name": "Biochemistry II", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s6-bio308", "code": "BIO 308", "name": "Seminar I", "credits": 1, "type": "fixed" },
+            { "id": "mbg-s6-bio310", "code": "BIO 310", "name": "Cellular and Molecular Bio. III", "credits": 4, "type": "fixed" },
+            { "id": "mbg-s6-bio322", "code": "BIO 322", "name": "Research Topics in Mol. Bio.", "credits": 1, "type": "fixed" },
+            { "id": "mbg-s6-bio342", "code": "BIO 342", "name": "Human Physiology", "credits": 3, "type": "fixed" },
+            { "id": "mbg-s6-hss", "code": "HSS Elective", "name": "HSS Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s6-htr312", "code": "HTR 312", "name": "Hist. of Turk. Rev. II", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "mbg-s7-bio403", "code": "BIO 403", "name": "Scientific Conduct", "credits": 1, "type": "fixed" },
+            { "id": "mbg-s7-bio407", "code": "BIO 407", "name": "Seminar II", "credits": 2, "type": "fixed" },
+            { "id": "mbg-s7-dept", "code": "BIO Elective", "name": "Dept. Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s7-comp", "code": "COMP/BIO", "name": "Comp/Dept Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s7-unr1", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s7-unr2", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "mbg-s8-dept1", "code": "BIO Elective", "name": "Dept. Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s8-dept2", "code": "BIO Elective", "name": "Dept. Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s8-hss", "code": "HSS Elective", "name": "HSS Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s8-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" },
+            { "id": "mbg-s8-comp", "code": "COMP/BIO", "name": "Comp/Dept. Elective", "credits": 3, "type": "customInput" }
+          ]
+        ],
+        "not": "CHEM 101/102/106 ve PHYS 102, bu programdaki CHEM 103/104/109 ve PHYS 130 yerine sayılır."
+      }
+    ],
+    "bote": [
+      { "id": "yeni", "baslik": "Yeni program", "girisBaslangic": 2023, "kaynak": "https://cet.bogazici.edu.tr/en/pages/curriculum/12855", "not": "Bölüm sayfası geçiş yılını yazmıyor; 2023 girişliler yeni programa göre varsayıldı. Farklıysa programı elle seç." },
+      {
+        "id": "eski",
+        "baslik": "Eski program",
+        "girisBitis": 2022,
+        "kaynak": "https://cet.bogazici.edu.tr/en/pages/old-curriculum/12847",
+        "donemler": [
+          [
+            { "id": "bote-s1-ae111", "code": "AE 111/HSS", "name": "Critical Skills in English I / HSS", "credits": 3, "type": "customInput" },
+            { "id": "bote-s1-cet101", "code": "CET 101", "name": "Introduction to Educational Technology", "credits": 4, "type": "fixed" },
+            { "id": "bote-s1-ed101", "code": "ED 101", "name": "Introduction to Education", "credits": 3, "type": "fixed" },
+            { "id": "bote-s1-math101", "code": "MATH 101", "name": "Calculus I", "credits": 4, "type": "fixed" },
+            { "id": "bote-s1-phys101", "code": "PHYS 101", "name": "Physics I", "credits": 4, "type": "fixed" }
+          ],
+          [
+            { "id": "bote-s2-ae112", "code": "AE 112/HSS", "name": "Critical Skills in English II / HSS", "credits": 3, "type": "customInput" },
+            { "id": "bote-s2-cet102", "code": "CET 102", "name": "Information Systems in Education", "credits": 4, "type": "fixed" },
+            { "id": "bote-s2-cmpe150", "code": "CMPE 150", "name": "Introduction to Computing", "credits": 3, "type": "fixed" },
+            { "id": "bote-s2-math201", "code": "MATH 201", "name": "Matrix Theory", "credits": 4, "type": "fixed" },
+            { "id": "bote-s2-phys130", "code": "PHYS 130", "name": "Thermodynamics, Waves, Optics", "credits": 4, "type": "fixed", "equivalents": ["PHYS 102"] }
+          ],
+          [
+            { "id": "bote-s3-cet215", "code": "CET 215", "name": "Education and Technology", "credits": 3, "type": "fixed" },
+            { "id": "bote-s3-cmpe210", "code": "CMPE 210", "name": "Fund. of Object Oriented Prog.", "credits": 4, "type": "fixed" },
+            { "id": "bote-s3-ed211", "code": "ED 211", "name": "Educational Psychology", "credits": 3, "type": "fixed" },
+            { "id": "bote-s3-ed221", "code": "ED 221", "name": "Fund. of Guidance and Counseling", "credits": 3, "type": "fixed" },
+            { "id": "bote-s3-phys201", "code": "PHYS 201", "name": "Physics III", "credits": 4, "type": "fixed" },
+            { "id": "bote-s3-tk221", "code": "TK 221", "name": "Turkish I", "credits": 2, "type": "fixed" }
+          ],
+          [
+            { "id": "bote-s4-cet224", "code": "CET 224", "name": "Visualization in Education", "credits": 3, "type": "fixed" },
+            { "id": "bote-s4-cet282", "code": "CET 282", "name": "Principles and Methods in Instruction", "credits": 3, "type": "fixed" },
+            { "id": "bote-s4-chem103", "code": "CHEM 103", "name": "General Chemistry I", "credits": 3, "type": "fixed", "equivalents": ["CHEM 101"] },
+            { "id": "bote-s4-chem109", "code": "CHEM 109", "name": "General Chemistry Lab", "credits": 1, "type": "fixed", "equivalents": ["CHEM 106"] },
+            { "id": "bote-s4-tk222", "code": "TK 222", "name": "Turkish II", "credits": 2, "type": "fixed" },
+            { "id": "bote-s4-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "bote-s5-cet301", "code": "CET 301", "name": "Visual Programming Platforms", "credits": 3, "type": "fixed" },
+            { "id": "bote-s5-cet321", "code": "CET 321", "name": "Intro. to Database Management", "credits": 3, "type": "fixed" },
+            { "id": "bote-s5-cet341", "code": "CET 341", "name": "Instructional Design", "credits": 3, "type": "fixed" },
+            { "id": "bote-s5-sced370", "code": "SCED 370", "name": "Measurement and Assessment", "credits": 3, "type": "fixed" },
+            { "id": "bote-s5-htr311", "code": "HTR 311", "name": "Hist. Turk. Rep. I", "credits": 2, "type": "fixed" },
+            { "id": "bote-s5-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "bote-s6-cet314", "code": "CET 314", "name": "Computer Networks and Comm.", "credits": 3, "type": "fixed" },
+            { "id": "bote-s6-cet322", "code": "CET 322", "name": "Programming for the Internet", "credits": 4, "type": "fixed" },
+            { "id": "bote-s6-cet372", "code": "CET 372", "name": "Design and Dev. of Multimedia", "credits": 3, "type": "fixed" },
+            { "id": "bote-s6-htr312", "code": "HTR 312", "name": "Hist. Turk. Rep. II", "credits": 2, "type": "fixed" },
+            { "id": "bote-s6-hss", "code": "HSS Elective", "name": "HSS Elective", "credits": 3, "type": "customInput" }
+          ],
+          [
+            { "id": "bote-s7-cet401", "code": "CET 401", "name": "Research Methods in Ed. Tech.", "credits": 3, "type": "fixed" },
+            { "id": "bote-s7-cet431", "code": "CET 431", "name": "Project Development and Management", "credits": 3, "type": "fixed" },
+            { "id": "bote-s7-cet441", "code": "CET 441", "name": "Principles of Distance Education", "credits": 3, "type": "fixed" },
+            { "id": "bote-s7-cet451", "code": "CET 451", "name": "School Experience", "credits": 4, "type": "fixed" },
+            { "id": "bote-s7-ed401", "code": "ED 401", "name": "Classroom Management", "credits": 3, "type": "fixed" }
+          ],
+          [
+            { "id": "bote-s8-cet444", "code": "CET 444", "name": "Community Service in Ed. Tech.", "credits": 3, "type": "fixed" },
+            { "id": "bote-s8-cet462", "code": "CET 462", "name": "Practice Teaching", "credits": 4, "type": "fixed" },
+            { "id": "bote-s8-cet472", "code": "CET 472", "name": "Courseware Development", "credits": 3, "type": "fixed" },
+            { "id": "bote-s8-sci", "code": "Science", "name": "Science Elective", "credits": 3, "type": "customInput" },
+            { "id": "bote-s8-unr", "code": "Unrestricted", "name": "Unrestricted Elective", "credits": 3, "type": "customInput" }
+          ]
+        ],
+        "not": "Bahar 2024’ten beri PHYS 102, CHEM 101 ve CHEM 106; PHYS 130, CHEM 103 ve CHEM 109 yerine sayılır."
+      }
+    ]
   }
 }

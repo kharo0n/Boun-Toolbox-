@@ -7,6 +7,10 @@ export interface Course {
   credits: number;
   type: 'fixed' | 'customInput' | 'select';
   options?: string[];
+  /** Codes the same course carried earlier, e.g. MIS 113 before it became AD 220. */
+  oldCodes?: string[];
+  /** Other courses the department accepts in this row. */
+  equivalents?: string[];
 }
 
 interface PoolCourse {
@@ -110,6 +114,10 @@ export const useCourseEdits = (dept: string) => useField(departmentKey(dept, 'ed
 export const useElectives = (dept: string) => useField(departmentKey(dept, 'electives'), emptyCourses, electives);
 export const useAssignments = (dept: string) => useField(departmentKey(dept, 'assignments'), emptyStrings, strings);
 export const useCoursePool = () => useField(prefix + 'pool', emptyPool, isPool);
+/** Entry year as typed ("2023"); one student, so it is shared by every department. */
+export const useEntryYear = () => useField(prefix + 'entryYear', '', isString);
+/** Curriculum edition picked by hand; empty means "follow the entry year". */
+export const useVersionChoice = (dept: string) => useField(departmentKey(dept, 'version'), '', isString);
 
 export const saveHint = 'Notların bu tarayıcıda otomatik saklanır.';
 export const saveError = 'Tarayıcı kaydı kullanılamıyor. Değişikliklerin yalnızca bu sekmede korunur.';

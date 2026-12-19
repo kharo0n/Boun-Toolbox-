@@ -1,11 +1,11 @@
 import { lazy, Suspense } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
-import Home from './Home';
+import Home from './pages/home/Home';
 
 // The planner carries the whole course catalogue; GPA pages carry curricula. Load each only when opened.
-const GPACalculator = lazy(() => import('./GPACalculator'));
-const CoursePlanner = lazy(() => import('./CoursePlanner'));
-const CurriculumGPA = lazy(() => import('./CurriculumGPA'));
+const GPACalculator = lazy(() => import('./pages/gpa/GPACalculator'));
+const CoursePlanner = lazy(() => import('./pages/planner/CoursePlanner'));
+const CurriculumGPA = lazy(() => import('./pages/curriculum-gpa/CurriculumGPA'));
 
 function App() {
   return (

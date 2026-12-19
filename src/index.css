@@ -1,3 +1,5 @@
+@import './styles/theme.css';
+
 /* BOUN Toolbox design tokens and shared pieces. Page styles build on these. */
 :root {
   --bt-navy-900: #061a33;
@@ -27,7 +29,8 @@
   --bt-shadow-lg: 0 20px 50px rgba(6, 26, 51, 0.25);
   --bt-font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --bt-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --bt-nav-h: 56px;
+  --bt-nav-h: 48px;
+
   color-scheme: light;
 }
 
@@ -45,40 +48,43 @@ button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--bt-blue-600); }
 :focus-visible { outline: 3px solid rgba(29, 116, 216, 0.45); outline-offset: 2px; }
 
-/* ── Site navigation ── */
+/* ── Site navigation: the BUIS top bar ── */
 .site-nav {
   position: sticky; top: 0; z-index: 200;
   height: var(--bt-nav-h);
-  background: var(--bt-navy-800);
+  background: var(--ui-nav);
   color: #fff;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 12px rgba(6, 26, 51, 0.25);
+  font-family: var(--ui-font);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
 }
 .site-nav-inner {
   height: 100%; max-width: 1480px; margin: 0 auto; padding: 0 20px;
-  display: flex; align-items: center; gap: 22px;
+  display: flex; align-items: center; gap: 20px;
 }
-.site-brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.2px; white-space: nowrap; }
-.site-brand-mark {
-  width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--bt-sky), var(--bt-blue-600)); font-size: 15px;
-}
-.site-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.site-brand { color: #fff; text-decoration: none; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.site-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; height: 100%; }
 .site-links::-webkit-scrollbar { display: none; }
 .site-links a {
-  color: rgba(255, 255, 255, 0.78); text-decoration: none; font-size: 0.92rem; font-weight: 500;
-  padding: 7px 12px; border-radius: 8px; white-space: nowrap;
+  display: flex; align-items: center; padding: 0 12px; height: 100%;
+  color: var(--ui-nav-text); text-decoration: none; font-size: 14px; white-space: nowrap;
+  border-bottom: 3px solid transparent; border-top: 3px solid transparent;
 }
-.site-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-.site-links a.active { color: #fff; background: rgba(255, 255, 255, 0.14); }
-.site-term {
-  margin-left: auto; font-size: 0.8rem; color: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+.site-links a:hover { color: #fff; background: var(--ui-nav-hover); }
+.site-links a.active { color: #fff; background: var(--ui-nav-active); border-bottom-color: var(--ui-sky); }
+.site-term { margin-left: auto; font-size: 13px; color: var(--ui-nav-text); white-space: nowrap; }
+.site-theme {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border: 1px solid var(--ui-nav-line); border-radius: 3px; background: transparent;
+  color: #fff; font-size: 13px; cursor: pointer;
 }
+.site-theme:hover { background: var(--ui-nav-hover); }
 @media (max-width: 720px) {
   .site-nav-inner { padding: 0 12px; gap: 10px; }
-  .site-brand-text { display: none; }
+  .site-brand { display: none; }
   .site-term { display: none; }
-  .site-links a { padding: 7px 10px; font-size: 0.88rem; }
+  .site-theme { margin-left: auto; }
+  .site-theme-text { display: none; }
+  .site-links a { padding: 0 9px; font-size: 13px; }
 }
 
 /* ── Buttons, badges ── */
@@ -95,7 +101,7 @@ a { color: var(--bt-blue-600); }
 .btn-secondary { background: var(--bt-surface); color: var(--bt-text); border-color: var(--bt-border-strong); }
 .btn-secondary:hover:not(:disabled) { border-color: var(--bt-blue-500); color: var(--bt-blue-600); }
 .btn-quiet { background: transparent; color: var(--bt-text-2); }
-.btn-quiet:hover:not(:disabled) { background: rgba(15, 31, 51, 0.06); }
+.btn-quiet:hover:not(:disabled) { background: var(--ui-hover); }
 .btn-danger-quiet { background: transparent; color: var(--bt-danger); }
 .btn-danger-quiet:hover:not(:disabled) { background: var(--bt-danger-bg); }
 .btn-sm { min-height: 32px; padding: 5px 11px; font-size: 0.84rem; }
